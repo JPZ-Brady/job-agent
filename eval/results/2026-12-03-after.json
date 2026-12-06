@@ -1,0 +1,441 @@
+{
+  "label": "after",
+  "date": "2026-12-03 21:35",
+  "model": "claude-haiku-5-5",
+  "prompt": "v2",
+  "gold_note": "Gold answers drafted by Claude from the saved pages; not checked line by line by a person.",
+  "summary": {
+    "title": {
+      "accuracy": 1.0,
+      "right": 5,
+      "pages": 5
+    },
+    "company": {
+      "accuracy": 0.8,
+      "right": 4,
+      "pages": 5
+    },
+    "location": {
+      "accuracy": 1.0,
+      "right": 5,
+      "pages": 5
+    },
+    "deadline": {
+      "accuracy": 1.0,
+      "right": 5,
+      "pages": 5
+    },
+    "visa_sponsorship": {
+      "accuracy": 0.8,
+      "right": 4,
+      "pages": 5
+    },
+    "salary": {
+      "accuracy": 1.0,
+      "right": 5,
+      "pages": 5
+    },
+    "must_have": {
+      "precision": 0.8461538461538461,
+      "recall": 0.7586206896551724,
+      "f1": 0.8,
+      "matched": 22,
+      "predicted": 26,
+      "gold": 29
+    },
+    "nice_to_have": {
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1": 0.896551724137931,
+      "matched": 13,
+      "predicted": 15,
+      "gold": 14
+    }
+  },
+  "usage": {
+    "input_tokens": 21003,
+    "output_tokens": 1588,
+    "calls": 5,
+    "cost": 0.0028943000000000003
+  },
+  "skipped": [
+    "job-boards-greenhouse-io-graphcore-jobs-8894041002-e6e8a0c3.txt",
+    "job-boards-greenhouse-io-graphcore-jobs-8894364002-33cd3b33.txt"
+  ],
+  "pages": [
+    {
+      "page": "targetjobs-co-uk-jobs-aggp2027-graduate-ai-engineer-240761-ec22d1b1.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "AGGP2027 - Graduate AI Engineer",
+          "gold": "AGGP2027 - Graduate AI Engineer"
+        },
+        "company": {
+          "ok": false,
+          "got": "Airbus Operations Limited",
+          "gold": "Airbus"
+        },
+        "location": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "deadline": {
+          "ok": true,
+          "got": "2026-09-30",
+          "gold": "2026-09-30"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "no",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 6,
+          "predicted": 6,
+          "gold": 8,
+          "extra": [],
+          "missed": [
+            "eligibility to gain UK SC Security Clearance OR a BPSS check",
+            "have (or will have) the right to work in the country of the position"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 0,
+          "gold": 0,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "AGGP2027 - Graduate AI Engineer",
+        "company": "Airbus Operations Limited",
+        "location": null,
+        "must_have": [
+          "A degree level or equivalent within Computer Science, Material, Mechanical, or Aerospace Engineering.",
+          "Recently graduated or first professional experience in the field of Artificial Intelligence, Machine Learning, Data Science, or Physical Engineering.",
+          "Proficient oral and written communication skills in our business language (English).",
+          "Collaborates well within a team, focused on driving future innovation.",
+          "The ability to be self-aware and a wish to be in the driving seat of your development.",
+          "A strong interest and proficiency with programming (e.g., Python, Scikit-Learn, TensorFlow) as well as an eagerness to learn about Agile software development and cloud technologies."
+        ],
+        "nice_to_have": [],
+        "deadline": "2026-09-30",
+        "visa_sponsorship": "no",
+        "salary": null,
+        "source_url": "https://targetjobs.co.uk/jobs/aggp2027-graduate-ai-engineer-240761"
+      }
+    },
+    {
+      "page": "www-cambridgeconsultants-com-jobs-cambridgeconsultantslimite-0630a0e4.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate AI Engineer (2027 start)",
+          "gold": "Graduate AI Engineer (2027 start)"
+        },
+        "company": {
+          "ok": true,
+          "got": "Cambridge Consultants",
+          "gold": "Cambridge Consultants"
+        },
+        "location": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 3,
+          "predicted": 4,
+          "gold": 3,
+          "extra": [
+            "Strong Python programming skills"
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 8,
+          "predicted": 8,
+          "gold": 8,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate AI Engineer (2027 start)",
+        "company": "Cambridge Consultants",
+        "location": null,
+        "must_have": [
+          "Strong academic credentials, such as a degree/Master's/PhD, in a relevant technical subject",
+          "Interest in applying AI and algorithmic techniques to real-world problems",
+          "Strong Python programming skills",
+          "Understanding of modern version control (e.g. Git)"
+        ],
+        "nice_to_have": [
+          "Experience with foundation models (LLM, VLMs)",
+          "Experience with prompt engineering and agentic workflows",
+          "Experience with signal processing",
+          "Experience with bioinformatics",
+          "Experience with reinforcement learning",
+          "Experience with transformers and diffusion models",
+          "Experience with robotics (including VLA models)",
+          "Experience with edge compute"
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": null,
+        "source_url": "https://www.cambridgeconsultants.com/jobs/cambridgeconsultantslimited/graduate-ai-engineer-2027-start/?gh_jid=4995814101"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-1088-cambridge-consultants-graduate--31a72885.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate Human-Centric AI Engineer (2027 start)",
+          "gold": "Graduate Human-Centric AI Engineer (2027 start)"
+        },
+        "company": {
+          "ok": true,
+          "got": "Cambridge Consultants",
+          "gold": "Cambridge Consultants"
+        },
+        "location": {
+          "ok": true,
+          "got": "Cambridge",
+          "gold": "Cambridge"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": false,
+          "got": "unknown",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 5,
+          "predicted": 6,
+          "gold": 5,
+          "extra": [
+            "Typically continuously resident in the UK for a minimum of 5 years immediately prior to applying."
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 3,
+          "predicted": 4,
+          "gold": 4,
+          "extra": [
+            "Experience in technical realisation of HRI/HCI systems, such as cognitive architectures, multi-modal perception pipelines, or affective computing."
+          ],
+          "missed": [
+            "Experience in technical realisation of HRI/HCI systems"
+          ]
+        }
+      },
+      "extracted": {
+        "title": "Graduate Human-Centric AI Engineer (2027 start)",
+        "company": "Cambridge Consultants",
+        "location": "Cambridge",
+        "must_have": [
+          "An excellent degree or PhD in Computer Science, Robotics, or a related field with emphasis on computational modelling or AI.",
+          "High proficiency in Python and experience with AI/ML frameworks (e.g. PyTorch).",
+          "The ability to work independently with the wider team across multiple disciplines.",
+          "Must obtain Security Check (SC) level security clearance.",
+          "Must be able to work in the UK without restrictions.",
+          "Typically continuously resident in the UK for a minimum of 5 years immediately prior to applying."
+        ],
+        "nice_to_have": [
+          "Prior experience of human subject research, including ethics committee experience.",
+          "Experience in technical realisation of HRI/HCI systems, such as cognitive architectures, multi-modal perception pipelines, or affective computing.",
+          "Experience with agentic AI workflows, knowledge graphs, and complex state-machine architectures.",
+          "Development of software for distributed real-time physical systems or robotics (e.g., ROS2)."
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/1088/cambridge-consultants/graduate-job/84899/graduate-human-centric-ai-engineer-2027-start"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-347-g-research-graduate-job-85468-gr-667e3ed1.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate Machine Learning Engineer",
+          "gold": "Graduate Machine Learning Engineer"
+        },
+        "company": {
+          "ok": true,
+          "got": "G-Research",
+          "gold": "G-Research"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 2,
+          "predicted": 3,
+          "gold": 4,
+          "extra": [
+            "Strong communication and collaboration skills, with the ability to work effectively in a team with complementary expertise"
+          ],
+          "missed": [
+            "Experience in one or more advanced optimisation methods, modern ML techniques, HPC, profiling, model inference",
+            "Strong communication and collaboration skills"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 1,
+          "predicted": 2,
+          "gold": 1,
+          "extra": [
+            "Experience in one or more advanced optimisation methods, modern ML techniques, HPC, profiling, model inference; you don't need to have all of the above"
+          ],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate Machine Learning Engineer",
+        "company": "G-Research",
+        "location": "London",
+        "must_have": [
+          "A current undergraduate, Master's or PhD student in machine learning or a related discipline",
+          "Excellent machine learning reasoning skills, with the ability to develop your own models when standard approaches are insufficient",
+          "Strong communication and collaboration skills, with the ability to work effectively in a team with complementary expertise"
+        ],
+        "nice_to_have": [
+          "Strong object-oriented programming skills and experience working with Python, PyTorch and NumPy",
+          "Experience in one or more advanced optimisation methods, modern ML techniques, HPC, profiling, model inference; you don't need to have all of the above"
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/347/g-research/graduate-job/85468/graduate-machine-learning-engineer"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-691-reply-graduate-job-82559-graduat-79a223a6.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate AI Software Developer",
+          "gold": "Graduate AI Software Developer"
+        },
+        "company": {
+          "ok": true,
+          "got": "Reply",
+          "gold": "Reply"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 6,
+          "predicted": 7,
+          "gold": 9,
+          "extra": [
+            "Excellent problem-solving and analytical skillsStrong communication and collaboration skillsFlexible attitude towards working across different projects and industries"
+          ],
+          "missed": [
+            "Excellent problem-solving and analytical skills",
+            "Strong communication and collaboration skills",
+            "Flexible attitude towards working across different projects and industries"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 1,
+          "predicted": 1,
+          "gold": 1,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate AI Software Developer",
+        "company": "Reply",
+        "location": "London",
+        "must_have": [
+          "A minimum Bachelor's degree (2:1 or above) in Computer Science, Software Engineering, Artificial Intelligence, Data Science, Mathematics, Physics, or a related technical discipline",
+          "Strong programming skills in languages such as Python, Java, JavaScript, C# or similar",
+          "Passion for software development, AI and emerging technologies",
+          "Understanding of software engineering principles and development methodologies",
+          "Interest in cloud technologies, particularly AWS and Microsoft Azure",
+          "Excellent problem-solving and analytical skillsStrong communication and collaboration skillsFlexible attitude towards working across different projects and industries",
+          "Eagerness to learn and build a career in AI and software engineering"
+        ],
+        "nice_to_have": [
+          "Personal projects, university coursework, internships, hackathons or open-source contributions"
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/691/reply/graduate-job/82559/graduate-ai-software-developer"
+      }
+    }
+  ]
+}

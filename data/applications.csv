@@ -1,0 +1,5 @@
+# Sample tracker for the demo. Every row is made up; check real adverts for real dates.
+company,role,deadline,status,my_target,url,score
+Example Robotics Ltd (fictional),Graduate ML Engineer,2026-12-05,not applied,2026-12-01,,
+Northwind Analytics (fictional),Graduate Data Scientist,rolling,applied,,,
+Contoso Vision (fictional),Graduate Computer Vision Engineer,2027-01-15,not applied,,,

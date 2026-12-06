@@ -1,0 +1,23 @@
+{
+  "title": "Graduate AI Engineer (2027 start)",
+  "company": "Cambridge Consultants",
+  "location": null,
+  "must_have": [
+    "strong academic credentials, such as a degree/Master’s/PhD, in a relevant technical subject",
+    "Interest in applying AI and algorithmic techniques to real-world problems.",
+    "Strong Python programming skills and understanding of modern version control (e.g. Git)"
+  ],
+  "nice_to_have": [
+    "Foundation models (LLM, VLMs)",
+    "Prompt engineering and agentic workflows",
+    "Signal processing",
+    "Bioinformatics",
+    "Reinforcement learning",
+    "Transformers and diffusion models",
+    "Robotics (including VLA models)",
+    "Edge compute"
+  ],
+  "deadline": "rolling",
+  "visa_sponsorship": "unknown",
+  "salary": null
+}

@@ -1,0 +1,13 @@
+# Job adverts used for the extraction evaluation. One per line: url <TAB> company <TAB> why it is here.
+# Collected 2026-11-30 from public search results. Visa sponsorship is not checked here; read each advert.
+# Run `python eval/collect.py` to save each page once under eval/pages/ (kept out of git: other people's text).
+https://www.cambridgeconsultants.com/jobs/cambridgeconsultantslimited/graduate-ai-engineer-2027-start/	Cambridge Consultants	company careers site
+https://www.gradcracker.com/hub/691/reply/graduate-job/82559/graduate-ai-software-developer	Reply	Gradcracker page
+https://job-boards.greenhouse.io/graphcore/jobs/8894041002	Graphcore	Greenhouse board; 2027 ML role
+https://job-boards.greenhouse.io/graphcore/jobs/8894364002	Graphcore	Greenhouse board; second role at the same company (software, AI/ML test systems)
+https://www.gradcracker.com/hub/401/pa-consulting-group/graduate-job/86180/2027-graduate-software-and-ai-systems-engineer	PA Consulting	Gradcracker; consultancy, software and AI systems
+https://www.gradcracker.com/hub/1088/cambridge-consultants/graduate-job/84899/graduate-human-centric-ai-engineer-2027-start	Cambridge Consultants	Gradcracker; same company as row 1 on a different site
+https://www.gradcracker.com/hub/347/g-research/graduate-job/85468/graduate-machine-learning-engineer	G-Research	Gradcracker; finance, ML engineering
+https://www.gradcracker.com/hub/528/mace-construct/graduate-job/88110/2027-artificial-intelligence-ai-solutions-graduate	Mace	Gradcracker; AI role outside a tech company
+https://targetjobs.co.uk/jobs/aggp2027-graduate-ai-engineer-240761	Airbus	TARGETjobs listing; a different page layout
+https://findajob.dwp.gov.uk/details/17844207	(see advert)	Find a Job (gov.uk); plain government layout, trainee level
