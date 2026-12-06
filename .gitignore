@@ -1,0 +1,8 @@
+runs/
+data/pages/
+data/jd/
+__pycache__/
+*.pyc
+.env
+data/*.bak
+eval/pages/
