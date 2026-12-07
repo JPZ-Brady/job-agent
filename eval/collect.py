@@ -44,7 +44,9 @@ def moved(listed, final):
     """True if the site sent us to a different page, e.g. a closed advert redirected to the careers list.
     http -> https, www. and a trailing slash do not count; a different path does."""
     a, b = urllib.parse.urlsplit(listed), urllib.parse.urlsplit(final or listed)
-    host = lambda parts: parts.netloc.lower().removeprefix("www.")
+    def host(parts):
+        return parts.netloc.lower().removeprefix("www.")
+
     return host(a) != host(b) or a.path.rstrip("/") != b.path.rstrip("/")
 
 
