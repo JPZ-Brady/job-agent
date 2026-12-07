@@ -16,6 +16,7 @@ python eval/eval_extract.py --prompt v1 --label before    # the week-6 prompt; ~
 python eval/eval_extract.py --prompt v2 --label after     # the week-7 prompt with field descriptions
 python eval/eval_extract.py --model claude-sonnet-5-5 --label sonnet   # reference only, ~$0.2
 python eval/eval_extract.py --compare results/A.json results/B.json ...  # table of runs, no model calls
+python eval/eval_extract.py --compare ... --set heldout   # only pages saved after the v2 prompt was written
 """
 import argparse
 import datetime
@@ -33,6 +34,8 @@ from agent import cost_usd  # noqa: E402
 PAGES = HERE / "pages"
 GOLD = HERE / "gold"
 RESULTS = HERE / "results"
+TUNING = HERE / "tuning_pages.txt"  # pages saved before the v2 prompt was finished; see the file
+PAGE_SETS = ("all", "tuning", "heldout")
 SCALAR_FIELDS = ["title", "company", "location", "deadline", "visa_sponsorship", "salary"]
 LIST_FIELDS = ["must_have", "nice_to_have"]
 MIN_OVERLAP = 0.5
@@ -182,28 +185,59 @@ def write_results(pages, skipped, usage, label, out_dir=RESULTS, model=tools.EXT
     return md
 
 
+def tuning_pages(path=TUNING):
+    """File names of the pages that existed while the v2 prompt was written (empty if the list is missing)."""
+    path = Path(path)
+    if not path.is_file():
+        return set()
+    return {line.strip() for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")}
+
+
+def set_note(pages, tuning):
+    """One sentence on whether the prompt could have been fitted to these pages."""
+    seen = len(set(pages) & tuning)
+    if seen == 0:
+        return "None of these pages existed while the prompts were written, so this is a held-out test."
+    if seen == len(pages):
+        return ("The prompt was improved while looking at these same pages, so the scores may be higher than "
+                "on adverts it has never seen; this is not an independent test set.")
+    return (f"{seen} of these pages existed while the v2 prompt was written, so scores on them may be optimistic; "
+            "`--set heldout` scores only the others.")
+
+
 def score_cell(field_summary):
     return f"{field_summary['accuracy']:.0%}" if "accuracy" in field_summary else f"F1 {field_summary['f1']:.2f}"
 
 
-def compare_runs(result_files, out=None):
+def compare_runs(result_files, out=None, page_set="all", tuning=None):
     """One table with a column per saved run (the .json files write_results makes). Returns the .md path.
-    Every run must have scored the same pages, or the columns would not be comparable."""
+    Every run must have scored the same pages, or the columns would not be comparable. page_set "tuning"
+    or "heldout" scores only the pages in, or not in, tuning_pages.txt; no model is called again."""
+    if page_set not in PAGE_SETS:
+        raise ValueError(f"page_set must be one of {PAGE_SETS}, got {page_set!r}")
+    tuning = tuning_pages() if tuning is None else set(tuning)
     runs = [json.loads(Path(f).read_text(encoding="utf-8")) for f in result_files]
+    if page_set != "all":
+        for r in runs:
+            r["pages"] = [p for p in r["pages"] if (p["page"] in tuning) == (page_set == "tuning")]
+            r["summary"] = summarise(r["pages"])
     pages = [sorted(p["page"] for p in r["pages"]) for r in runs]
     if any(p != pages[0] for p in pages):
         raise SystemExit("these runs scored different pages, so their numbers cannot be compared")
+    if not pages[0]:
+        raise SystemExit(f"no page of these runs is in the {page_set} set")
     head = [f"{r['label']} ({r['model']}, {r.get('prompt', 'v1')})" for r in runs]
-    lines = [f"# Extraction accuracy: {' vs '.join(r['label'] for r in runs)}", "",
-             f"{len(pages[0])} pages, the same in every run. {GOLD_NOTE}",
-             "The prompt was improved while looking at these same pages, so the scores may be higher than "
-             "on adverts it has never seen; this is not an independent test set.", "",
+    which = "" if page_set == "all" else f" ({page_set} set)"
+    lines = [f"# Extraction accuracy: {' vs '.join(r['label'] for r in runs)}{which}", "",
+             f"{len(pages[0])} pages, the same in every run. {GOLD_NOTE}", set_note(pages[0], tuning), "",
              "| Field | " + " | ".join(head) + " |", "|---|" + "---|" * len(runs)]
     for f in SCALAR_FIELDS + LIST_FIELDS:
         lines.append(f"| {f} | " + " | ".join(score_cell(r["summary"][f]) for r in runs) + " |")
-    lines.append("| cost | " + " | ".join(f"${r['usage']['cost']:.4f} ({r['usage']['calls']} calls)"
-                                         for r in runs) + " |")
-    out = Path(out or RESULTS / f"{datetime.date.today():%Y-%m-%d}-compare.md")
+    lines.append(("| cost | " if page_set == "all" else "| cost of the whole run | ")
+                 + " | ".join(f"${r['usage']['cost']:.4f} ({r['usage']['calls']} calls)" for r in runs) + " |")
+    suffix = "" if page_set == "all" else f"-{page_set}"
+    out = Path(out or RESULTS / f"{datetime.date.today():%Y-%m-%d}-compare{suffix}.md")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out
@@ -217,9 +251,11 @@ def main():
     ap.add_argument("--prompt", default="v2", choices=sorted(tools.EXTRACT_PROMPTS),
                     help="v1 = week-6 prompt, v2 = week-7 prompt with field descriptions (default)")
     ap.add_argument("--compare", nargs="+", metavar="RESULT_JSON", help="compare saved runs; calls no model")
+    ap.add_argument("--set", dest="page_set", choices=PAGE_SETS, default="all",
+                    help="with --compare: all pages, only those in tuning_pages.txt, or only the others")
     args = ap.parse_args()
     if args.compare:
-        md = compare_runs(args.compare)
+        md = compare_runs(args.compare, page_set=args.page_set)
         print(md.read_text(encoding="utf-8"))
         print(f"comparison: {md}")
         return

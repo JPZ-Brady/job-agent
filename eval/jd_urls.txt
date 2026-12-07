@@ -11,3 +11,22 @@ https://www.gradcracker.com/hub/347/g-research/graduate-job/85468/graduate-machi
 https://www.gradcracker.com/hub/528/mace-construct/graduate-job/88110/2027-artificial-intelligence-ai-solutions-graduate	Mace	Gradcracker; AI role outside a tech company
 https://targetjobs.co.uk/jobs/aggp2027-graduate-ai-engineer-240761	Airbus	TARGETjobs listing; a different page layout
 https://findajob.dwp.gov.uk/details/17844207	(see advert)	Find a Job (gov.uk); plain government layout, trainee level
+# Added 2026-12-07 as a held-out set: none of these pages existed while the v2 prompt was written.
+# gone 2026-12-07: https://targetjobs.co.uk/jobs/graduate-ai-software-engineer-206276	Grafton Capital	TARGETjobs; small firm, mostly remote, no closing date
+# gone 2026-12-07: https://targetjobs.co.uk/jobs/graduate-ai-engineering-lab-232308	Scale Factory	TARGETjobs; a training programme rather than one job
+https://targetjobs.co.uk/jobs/graduate-ai-engineer-220516	ThreatAware	TARGETjobs; closed advert, text still on the page
+https://targetjobs.co.uk/jobs/graduate-software-engineer-241809	SilverTide	TARGETjobs; closed advert, software rather than AI
+# gone 2026-12-07: https://targetjobs.co.uk/jobs/graduate-data-scientist-216728	National Physical Laboratory	TARGETjobs; research lab, graduate scientist
+# gone 2026-12-07: https://www.gradcracker.com/hub/308/fdm-group/graduate-job/83267/graduate-ai-engineer-london	FDM Group	Gradcracker; consultancy training scheme
+# gone 2026-12-07: https://www.gradcracker.com/hub/1306/amentum/graduate-job/88542/graduate-computer-science-and-ai-engineer	Amentum	Gradcracker; several locations, fixed closing date
+# gone 2026-12-07: https://www.brightnetwork.co.uk/graduate-jobs/comparethemarketcom/machine-learning-graduate-2027-at51	Compare the Market	Bright Network; the board adds its own summary
+# gone 2026-12-07: https://job-boards.greenhouse.io/cleoai/jobs/8017730002	Cleo	Greenhouse board; fintech start-up
+# gone 2026-12-07: https://jobs.workable.com/jobs/f5f6cf71-2ed4-4435-b4ef-fc7ed9017254	Zaizi	Workable board; public-sector consultancy
+https://job-boards.greenhouse.io/deliveroo/jobs/8202627	Deliveroo	Greenhouse board; new-grad software engineer, consumer tech
+https://job-boards.eu.greenhouse.io/imc/jobs/4914883101	IMC	Greenhouse EU board; trading firm, graduate deep learning researcher
+https://jobs.lever.co/palantir/d372c805-d0cd-4a10-9522-fbecc78d6f3e	Palantir	Lever board; new-grad software engineer
+https://www.gradcracker.com/hub/578/tpp/graduate-job/88574/graduate-ai-and-machine-learning-software-engineer	TPP	Gradcracker; healthcare software, AI and ML
+https://www.gradcracker.com/hub/89/cgi/graduate-job/85905/technical-graduate-applied-ai-engineering-and-deployment-2027	CGI	Gradcracker; IT consultancy, applied AI
+https://www.gradcracker.com/hub/275/lloyds-banking-group/graduate-job/82962/data-science-and-ai-graduate-scheme	Lloyds Banking Group	Gradcracker; bank, data science and AI scheme
+https://www.gradcracker.com/hub/169/arup/graduate-job/88299/graduate-data-and-ai-consultant	Arup	Gradcracker; engineering consultancy, data and AI
+https://www.gradcracker.com/hub/162/thales/graduate-job/85046/2027-software-engineering-graduate	Thales	Gradcracker; defence, software engineering

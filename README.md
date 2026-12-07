@@ -1,5 +1,7 @@
 # job-agent
 
+[![tests](https://github.com/JPZ-Brady/job-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/JPZ-Brady/job-agent/actions/workflows/tests.yml)
+
 A job-application assistant built by hand on the Claude API tool-use loop. Give it a link to a job
 advert and it fetches the page, extracts the requirements as JSON, checks the tracker for the
 company, scores the job against a (fictional) resume and adds a row to the tracker. It also comes with
@@ -17,44 +19,50 @@ flowchart LR
 The agent model (`claude-sonnet-5-5`) chooses the tools; the order above is what it is told to do
 for a job link, not code that forces it.
 
-## Results (real API, 2026-12-03)
+## Results (real API)
 
-### Extraction accuracy
+### Extraction accuracy (2026-12-07, 15 adverts)
 
 `eval/eval_extract.py` runs `extract_jd` on saved adverts and compares every field with a gold
 answer, in code (no model acts as judge). Single-value fields must match exactly after lower-casing
 and collapsing spaces; list items pair up when at least half the words of the longer item appear in
 the other, scored as F1.
 
+15 adverts: the 5 from the first run, which existed while prompt v2 was written, and 10 collected
+afterwards. The table is the 10 held-out adverts, which no prompt was fitted to; the all-pages and
+first-5 tables are in [`eval/results/2026-12-07-compare*.md`](eval/results/).
+
 | Field | Haiku, prompt v1 | Haiku, prompt v2 | Sonnet, prompt v2 |
 |---|---|---|---|
 | title | 100% | 100% | 100% |
-| company | 80% | 80% | 100% |
-| location | 100% | 100% | 100% |
-| deadline | 100% | 100% | 80% |
-| visa_sponsorship | 80% | 80% | 100% |
-| salary | 100% | 100% | 100% |
-| must_have | F1 0.91 | F1 0.80 | F1 0.83 |
-| nice_to_have | F1 0.88 | F1 0.90 | F1 0.83 |
-| cost of the run | $0.0026 | $0.0029 | $0.0583 |
+| company | 100% | 100% | 100% |
+| location | 70% | 90% | 80% |
+| deadline | 90% | 100% | 90% |
+| visa_sponsorship | 70% | 100% | 100% |
+| salary | 100% | 90% | 90% |
+| must_have | F1 0.75 | F1 0.74 | F1 0.75 |
+| nice_to_have | F1 0.67 | F1 0.73 | F1 0.48 |
+| cost of the run (all 15 pages) | $0.0074 | $0.0083 | $0.1636 |
 
 How to read this, honestly:
 
-- **Only 5 adverts.** Ten links were collected; two returned 404, one returned 503 twice, and two
-  redirected to a careers listing because the job had closed. One page more or less moves a
-  single-value field by 20 points.
-- **The gold answers were drafted by Claude** from the saved pages and have not been checked line by
-  line by a person. Some lost points are judgement calls in the gold answer (for example, whether
-  the company is "Airbus" or "Airbus Operations Limited").
-- **Prompt v2 did not help.** It moved each field's rules into the schema as descriptions, but its
-  `must_have` F1 fell from 0.91 to 0.80: on one page the scraped text joined three requirements into
-  one line and v2 copied it as one item, and it left out security-clearance and right-to-work
-  lines that the gold answer counts as requirements.
-- **Sonnet is not worth it here.** It got company and visa right on every page but was no better on
-  requirements, at about 20 times the cost. Extraction stays on Haiku.
-- The prompt was written while looking at these same pages, so this is not an independent test set.
+- **Prompt v2 helps on adverts it has never seen**, on the fields whose rules it spells out: visa
+  sponsorship (7 to 10 of 10 pages), location (7 to 9) and deadline (9 to 10). The requirement lists
+  barely move (must_have F1 0.75 to 0.74). Extraction stays on Haiku with prompt v2.
+- **Sonnet is not worth it here.** At about 20 times the cost it matches Haiku on must_have and is
+  worse on nice_to_have.
+- **Run-to-run noise is large on a few pages.** On the first 5 adverts, the same pages, gold answers
+  and prompts scored must_have F1 0.91 (v1) and 0.80 (v2) on 2026-12-03, and 0.82 and 0.86 this time.
+  The first run's conclusion that v2 made requirements worse was noise; differences under about 0.1
+  F1 on a handful of pages say nothing either way.
+- **The gold answers were drafted by Claude** before any model run, then checked against the pages
+  by a second, independent review that changed four of them; no person has checked them line by line.
+  Some gold calls cost points: one advert lists 22 requirements, ten of them soft skills that no
+  model copied, and gold locations are city names, so "London, United Kingdom" counts as wrong.
+- **Adverts disappear fast.** Of 10 links picked from search results for the held-out set, 8 were
+  gone when fetched; they are commented out in `eval/jd_urls.txt` and replaced by 8 live ones.
 
-### Three adverts end to end
+### Three adverts end to end (2026-12-03)
 
 | Advert | Model calls | Cost | Score | What happened |
 |---|---|---|---|---|
@@ -73,7 +81,7 @@ $env:ANTHROPIC_API_KEY = "..."
 python agent.py "Look at this job: https://example.com/jobs/123"
 python agent.py "Which job in my tracker has the earliest deadline, and how many days away is it?"
 python agent.py --quiet "What day of the week is it?"   # final answer only; the log is still written
-python test_agent.py   # 36 offline tests against a local fake API and fake website; no key, no cost
+python test_agent.py   # 37 offline tests against a local fake API and fake website; no key, no cost (also run by CI)
 ```
 
 Every step is printed (tool, arguments, start of the result, tokens, seconds) and appended to
@@ -87,6 +95,7 @@ python eval\eval_extract.py --prompt v1 --label before   # one Haiku call per pa
 python eval\eval_extract.py --prompt v2 --label after
 python eval\eval_extract.py --model claude-sonnet-5-5 --label sonnet
 python eval\eval_extract.py --compare eval\results\<date>-before.json eval\results\<date>-after.json
+python eval\eval_extract.py --compare ... --set heldout   # only adverts saved after prompt v2 was written
 ```
 
 The saved pages are other people's content, so `eval/pages/` is not in this repository; run
@@ -154,3 +163,7 @@ per-requirement judgements, and every quoted piece of evidence is checked agains
 - **Known limitation:** fetched pages are untrusted text that reaches the model, so a page could carry
   hidden instructions (indirect prompt injection). The prompts say page text is data, not
   instructions, but there is no stronger defence yet; only fetch pages you would open yourself.
+
+## License
+
+Released under the MIT License (see [LICENSE](LICENSE)).
