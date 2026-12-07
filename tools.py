@@ -294,7 +294,7 @@ def fetch_job_page(args):
     if "error" in got:
         got.pop("retry", None)
         return got
-    content_type, raw, charset, final_url = got["content_type"], got["raw"], got["charset"], got["final_url"]
+    raw, charset, final_url = got["raw"], got["charset"], got["final_url"]
     try:
         codecs.lookup(charset)
     except LookupError:

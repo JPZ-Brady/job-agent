@@ -694,7 +694,10 @@ class EvalExtractTests(unittest.TestCase):
 
     def test_runs_are_compared_in_one_table_only_on_the_same_pages(self):
         ev = load_eval_script("eval_extract")
-        page = lambda name, jd: {"page": name, "fields": ev.compare(jd, GOOD_JD), "extracted": jd}
+
+        def page(name, jd):
+            return {"page": name, "fields": ev.compare(jd, GOOD_JD), "extracted": jd}
+
         usage = {"input_tokens": 500, "output_tokens": 80, "calls": 1, "cost": 0.0001}
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -702,12 +705,36 @@ class EvalExtractTests(unittest.TestCase):
             ev.write_results([page("a.txt", GOOD_JD)], [], usage, "after", tmp)
             ev.write_results([page("b.txt", GOOD_JD)], [], usage, "other", tmp)
             runs = {p.stem.split("-")[-1]: p for p in tmp.glob("*.json")}
-            md = ev.compare_runs([runs["before"], runs["after"]], tmp / "compare.md").read_text(encoding="utf-8")
+            md = ev.compare_runs([runs["before"], runs["after"]], tmp / "compare.md",
+                                 tuning={"a.txt"}).read_text(encoding="utf-8")
             self.assertIn("| deadline | 0% | 100% |", md)
             self.assertIn("before (claude-haiku-5-5, v1)", md)
             self.assertIn("not an independent test set", md)
             with self.assertRaises(SystemExit):  # different pages: the numbers would not mean the same thing
                 ev.compare_runs([runs["after"], runs["other"]], tmp / "bad.md")
+
+    def test_compare_can_score_only_the_pages_saved_after_the_prompt_was_written(self):
+        ev = load_eval_script("eval_extract")
+        usage = {"input_tokens": 500, "output_tokens": 80, "calls": 2, "cost": 0.0002}
+        seen, new = dict(GOOD_JD, deadline=None), GOOD_JD  # wrong deadline on the old page, right on the new
+        pages = [{"page": n, "fields": ev.compare(jd, GOOD_JD), "extracted": jd}
+                 for n, jd in (("old.txt", seen), ("new.txt", new))]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run = ev.write_results(pages, [], usage, "after", tmp).with_suffix(".json")
+            tuning = {"old.txt"}
+            whole = ev.compare_runs([run], tmp / "all.md", tuning=tuning).read_text(encoding="utf-8")
+            self.assertIn("| deadline | 50% |", whole)
+            self.assertIn("1 of these pages existed while the v2 prompt was written", whole)
+            held = ev.compare_runs([run], tmp / "h.md", "heldout", tuning).read_text(encoding="utf-8")
+            self.assertIn("1 pages, the same in every run", held)
+            self.assertIn("| deadline | 100% |", held)
+            self.assertIn("this is a held-out test", held)
+            self.assertIn("| cost of the whole run |", held)
+            self.assertIn("| deadline | 0% |", ev.compare_runs([run], tmp / "t.md", "tuning", tuning)
+                          .read_text(encoding="utf-8"))
+            with self.assertRaises(SystemExit):  # nothing left to score
+                ev.compare_runs([run], tmp / "none.md", "heldout", {"old.txt", "new.txt"})
 
     def test_list_items_pair_up_one_to_one_by_shared_words(self):
         ev = load_eval_script("eval_extract")
