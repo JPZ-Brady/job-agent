@@ -213,7 +213,7 @@ def main():
     if args.max_steps < 1:
         ap.error("--max-steps must be at least 1")
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        raise SystemExit("ANTHROPIC_API_KEY not set: run conda activate zth first")
+        raise SystemExit('ANTHROPIC_API_KEY is not set: set it first (PowerShell: $env:ANTHROPIC_API_KEY = "...")')
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY; the SDK itself retries 429/5xx/connection errors twice
     log = RunLog(args.task)
 

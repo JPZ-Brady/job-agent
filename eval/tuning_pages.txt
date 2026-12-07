@@ -1,0 +1,10 @@
+# Pages saved before the v2 extraction prompt was finished (2026-12-03). Some or all of them were looked
+# at while it was written, so its scores on them may be optimistic. Pages saved later are held out:
+# `python eval/eval_extract.py --compare ... --set heldout` scores only those.
+targetjobs-co-uk-jobs-aggp2027-graduate-ai-engineer-240761-ec22d1b1.txt
+www-cambridgeconsultants-com-jobs-cambridgeconsultantslimite-0630a0e4.txt
+www-gradcracker-com-hub-1088-cambridge-consultants-graduate--31a72885.txt
+www-gradcracker-com-hub-347-g-research-graduate-job-85468-gr-667e3ed1.txt
+www-gradcracker-com-hub-691-reply-graduate-job-82559-graduat-79a223a6.txt
+job-boards-greenhouse-io-graphcore-jobs-8894041002-e6e8a0c3.txt
+job-boards-greenhouse-io-graphcore-jobs-8894364002-33cd3b33.txt

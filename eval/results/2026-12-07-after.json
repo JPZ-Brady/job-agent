@@ -1,0 +1,1182 @@
+{
+  "label": "after",
+  "date": "2026-12-07 14:01",
+  "model": "claude-haiku-5-5",
+  "prompt": "v2",
+  "gold_note": "Gold answers drafted by Claude from the saved pages; not checked line by line by a person.",
+  "summary": {
+    "title": {
+      "accuracy": 1.0,
+      "right": 15,
+      "pages": 15
+    },
+    "company": {
+      "accuracy": 0.9333333333333333,
+      "right": 14,
+      "pages": 15
+    },
+    "location": {
+      "accuracy": 0.9333333333333333,
+      "right": 14,
+      "pages": 15
+    },
+    "deadline": {
+      "accuracy": 1.0,
+      "right": 15,
+      "pages": 15
+    },
+    "visa_sponsorship": {
+      "accuracy": 0.9333333333333333,
+      "right": 14,
+      "pages": 15
+    },
+    "salary": {
+      "accuracy": 0.9333333333333333,
+      "right": 14,
+      "pages": 15
+    },
+    "must_have": {
+      "precision": 0.8352941176470589,
+      "recall": 0.7244897959183674,
+      "f1": 0.7759562841530054,
+      "matched": 71,
+      "predicted": 85,
+      "gold": 98
+    },
+    "nice_to_have": {
+      "precision": 0.8275862068965517,
+      "recall": 0.8,
+      "f1": 0.8135593220338982,
+      "matched": 24,
+      "predicted": 29,
+      "gold": 30
+    }
+  },
+  "usage": {
+    "input_tokens": 61627,
+    "output_tokens": 4214,
+    "calls": 15,
+    "cost": 0.008269700000000001
+  },
+  "skipped": [
+    "job-boards-greenhouse-io-graphcore-jobs-8894041002-e6e8a0c3.txt",
+    "job-boards-greenhouse-io-graphcore-jobs-8894364002-33cd3b33.txt"
+  ],
+  "pages": [
+    {
+      "page": "job-boards-eu-greenhouse-io-imc-jobs-4914883101-8073efcb.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate Deep Learning Researcher - London",
+          "gold": "Graduate Deep Learning Researcher - London"
+        },
+        "company": {
+          "ok": true,
+          "got": "IMC",
+          "gold": "IMC"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 7,
+          "predicted": 7,
+          "gold": 8,
+          "extra": [],
+          "missed": [
+            "Strong programming skills in Python"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 1,
+          "predicted": 2,
+          "gold": 1,
+          "extra": [
+            "For PhD candidates, a record of research contributions published at leading ML venues (e.g., NeurIPS, ICML, ICLR)"
+          ],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate Deep Learning Researcher - London",
+        "company": "IMC",
+        "location": "London",
+        "must_have": [
+          "A minimum of an MSc (PhD preferred) in Machine Learning, Statistics, Deep Learning, Probabilistic Programming, or a related quantitative field",
+          "Currently in your final year of study, graduating in 2027",
+          "Demonstrated experience in deep learning research or applied machine learning",
+          "Hands-on experience with modern deep learning architectures, such as transformers, sequence models, representation learning, self-supervised learning, and/or generative models",
+          "Solid understanding of the theoretical foundations of deep learning, optimization, statistical learning, and neural network training dynamics",
+          "Strong programming skills in Python and hands-on experience with at least one modern deep learning framework, such as PyTorch, JAX, or TensorFlow",
+          "Strong communication skills with the ability to explain technical ideas clearly to both technical and non-technical audiences"
+        ],
+        "nice_to_have": [
+          "PhD preferred",
+          "For PhD candidates, a record of research contributions published at leading ML venues (e.g., NeurIPS, ICML, ICLR)"
+        ],
+        "deadline": null,
+        "visa_sponsorship": "unknown",
+        "salary": null,
+        "source_url": "https://job-boards.eu.greenhouse.io/imc/jobs/4914883101"
+      }
+    },
+    {
+      "page": "job-boards-greenhouse-io-deliveroo-jobs-8202627-513e7d13.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Software Engineer, New Grad",
+          "gold": "Software Engineer, New Grad"
+        },
+        "company": {
+          "ok": true,
+          "got": "Deliveroo",
+          "gold": "Deliveroo"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "no",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 6,
+          "predicted": 6,
+          "gold": 7,
+          "extra": [],
+          "missed": [
+            "a strong interest in learning our stack (Go, Ruby/Rails, Python, Scala, or Rust)"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 0,
+          "gold": 0,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Software Engineer, New Grad",
+        "company": "Deliveroo",
+        "location": "London",
+        "must_have": [
+          "A degree in Computer Science or a related technical field (graduated within the last year)",
+          "Experience writing web-based applications in any language",
+          "Familiarity with relational databases (such as PostgreSQL or MySQL)",
+          "A proven ability to break down complex logistical or technical problems into manageable software solutions",
+          "Pride in writing readable, well-designed, and thoroughly tested software",
+          "Applicants must be authorised to work in the U.K. to be considered for this position"
+        ],
+        "nice_to_have": [],
+        "deadline": null,
+        "visa_sponsorship": "no",
+        "salary": null,
+        "source_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8202627"
+      }
+    },
+    {
+      "page": "jobs-lever-co-palantir-d372c805-d0cd-4a10-9522-fbecc78d6f3e-ac252bea.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Software Engineer, New Grad",
+          "gold": "Software Engineer, New Grad"
+        },
+        "company": {
+          "ok": true,
+          "got": "Palantir",
+          "gold": "Palantir"
+        },
+        "location": {
+          "ok": false,
+          "got": "London, United Kingdom",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 3,
+          "predicted": 5,
+          "gold": 3,
+          "extra": [
+            "Ability to communicate and collaborate with a variety of individuals, including engineers, users and non-technical team members.",
+            "Willingness to learn and make decisions independently, and the ability to ask questions effectively."
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 0,
+          "gold": 2,
+          "extra": [],
+          "missed": [
+            "Ability to communicate and collaborate with a variety of individuals",
+            "Willingness to learn and make decisions independently, and the ability to ask questions effectively."
+          ]
+        }
+      },
+      "extracted": {
+        "title": "Software Engineer, New Grad",
+        "company": "Palantir",
+        "location": "London, United Kingdom",
+        "must_have": [
+          "Engineering background in fields such as Computer Science, Mathematics, Software Engineering, and Physics.",
+          "Familiarity with data structures, storage systems, cloud infrastructure, front-end frameworks, and other technical tools.",
+          "Experience coding in programming languages, such as Java, C++, Python, JavaScript, or similar languages.",
+          "Ability to communicate and collaborate with a variety of individuals, including engineers, users and non-technical team members.",
+          "Willingness to learn and make decisions independently, and the ability to ask questions effectively."
+        ],
+        "nice_to_have": [],
+        "deadline": null,
+        "visa_sponsorship": "unknown",
+        "salary": null,
+        "source_url": "https://jobs.lever.co/palantir/d372c805-d0cd-4a10-9522-fbecc78d6f3e"
+      }
+    },
+    {
+      "page": "targetjobs-co-uk-jobs-aggp2027-graduate-ai-engineer-240761-ec22d1b1.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "AGGP2027 - Graduate AI Engineer",
+          "gold": "AGGP2027 - Graduate AI Engineer"
+        },
+        "company": {
+          "ok": false,
+          "got": "Airbus Operations Limited",
+          "gold": "Airbus"
+        },
+        "location": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "deadline": {
+          "ok": true,
+          "got": "2026-09-30",
+          "gold": "2026-09-30"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "no",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 6,
+          "predicted": 6,
+          "gold": 8,
+          "extra": [],
+          "missed": [
+            "eligibility to gain UK SC Security Clearance OR a BPSS check",
+            "have (or will have) the right to work in the country of the position"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 0,
+          "gold": 0,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "AGGP2027 - Graduate AI Engineer",
+        "company": "Airbus Operations Limited",
+        "location": null,
+        "must_have": [
+          "A degree level or equivalent within Computer Science, Material, Mechanical, or Aerospace Engineering.",
+          "Recently graduated or first professional experience in the field of Artificial Intelligence, Machine Learning, Data Science, or Physical Engineering.",
+          "Proficient oral and written communication skills in our business language (English).",
+          "Collaborates well within a team, focused on driving future innovation.",
+          "The ability to be self-aware and a wish to be in the driving seat of your development.",
+          "A strong interest and proficiency with programming (e.g., Python, Scikit-Learn, TensorFlow) as well as an eagerness to learn about Agile software development and cloud technologies."
+        ],
+        "nice_to_have": [],
+        "deadline": "2026-09-30",
+        "visa_sponsorship": "no",
+        "salary": null,
+        "source_url": "https://targetjobs.co.uk/jobs/aggp2027-graduate-ai-engineer-240761"
+      }
+    },
+    {
+      "page": "targetjobs-co-uk-jobs-graduate-ai-engineer-220516-49186e80.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate AI Engineer",
+          "gold": "Graduate AI Engineer"
+        },
+        "company": {
+          "ok": true,
+          "got": "ThreatAware",
+          "gold": "ThreatAware"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "2026-06-08",
+          "gold": "2026-06-08"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 6,
+          "predicted": 8,
+          "gold": 8,
+          "extra": [
+            "Curiosity and pace; learns fast and asks good questions",
+            "Good communication; can explain what they are building and why it matters"
+          ],
+          "missed": [
+            "Curiosity and pace.",
+            "Good communication."
+          ]
+        },
+        "nice_to_have": {
+          "matched": 2,
+          "predicted": 2,
+          "gold": 2,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate AI Engineer",
+        "company": "ThreatAware",
+        "location": "London",
+        "must_have": [
+          "A degree in Computer Science, ML, Data Science, or equivalent hands-on experience",
+          "Strong foundations in ML concepts",
+          "Worked with LLMs in coursework, internships, or personal projects",
+          "Understands prompt engineering and how to structure context",
+          "Comfortable in Python or a similar language",
+          "Writes clean, tested code",
+          "Curiosity and pace; learns fast and asks good questions",
+          "Good communication; can explain what they are building and why it matters"
+        ],
+        "nice_to_have": [
+          "Experience with evaluation frameworks, RAG, or conversational AI systems",
+          "Exposure to cybersecurity or security operations"
+        ],
+        "deadline": "2026-06-08",
+        "visa_sponsorship": "unknown",
+        "salary": null,
+        "source_url": "https://targetjobs.co.uk/jobs/graduate-ai-engineer-220516"
+      }
+    },
+    {
+      "page": "targetjobs-co-uk-jobs-graduate-software-engineer-241809-4bd6f331.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate Software Engineer",
+          "gold": "Graduate Software Engineer"
+        },
+        "company": {
+          "ok": true,
+          "got": "SilverTide",
+          "gold": "SilverTide"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "2026-09-17",
+          "gold": "2026-09-17"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 4,
+          "predicted": 4,
+          "gold": 4,
+          "extra": [],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 3,
+          "predicted": 3,
+          "gold": 3,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate Software Engineer",
+        "company": "SilverTide",
+        "location": "London",
+        "must_have": [
+          "Strong Python development experience",
+          "A degree (or equivalent) in computer science, mathematics, physics, engineering, or another quantitative discipline",
+          "Evidence of hands-on AI/LLM engineering — a project you've built, not just familiarity with the space",
+          "Comfortable working in a small team with direct ownership of your work"
+        ],
+        "nice_to_have": [
+          "Interest in financial markets, rates/derivatives in particular",
+          "Experience with cloud infrastructure (Azure or similar)",
+          "Experience with high-performance computation"
+        ],
+        "deadline": "2026-09-17",
+        "visa_sponsorship": "unknown",
+        "salary": null,
+        "source_url": "https://targetjobs.co.uk/jobs/graduate-software-engineer-241809"
+      }
+    },
+    {
+      "page": "www-cambridgeconsultants-com-jobs-cambridgeconsultantslimite-0630a0e4.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate AI Engineer (2027 start)",
+          "gold": "Graduate AI Engineer (2027 start)"
+        },
+        "company": {
+          "ok": true,
+          "got": "Cambridge Consultants",
+          "gold": "Cambridge Consultants"
+        },
+        "location": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": null,
+          "gold": null
+        },
+        "must_have": {
+          "matched": 3,
+          "predicted": 4,
+          "gold": 3,
+          "extra": [
+            "Strong Python programming skills"
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 8,
+          "predicted": 8,
+          "gold": 8,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate AI Engineer (2027 start)",
+        "company": "Cambridge Consultants",
+        "location": null,
+        "must_have": [
+          "Strong academic credentials, such as a degree/Master's/PhD, in a relevant technical subject",
+          "Interest in applying AI and algorithmic techniques to real-world problems",
+          "Strong Python programming skills",
+          "Understanding of modern version control (e.g. Git)"
+        ],
+        "nice_to_have": [
+          "Foundation models (LLM, VLMs)",
+          "Prompt engineering and agentic workflows",
+          "Signal processing",
+          "Bioinformatics",
+          "Reinforcement learning",
+          "Transformers and diffusion models",
+          "Robotics (including VLA models)",
+          "Edge compute"
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": null,
+        "source_url": "https://www.cambridgeconsultants.com/jobs/cambridgeconsultantslimited/graduate-ai-engineer-2027-start/?gh_jid=4995814101"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-1088-cambridge-consultants-graduate--31a72885.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate Human-Centric AI Engineer (2027 start)",
+          "gold": "Graduate Human-Centric AI Engineer (2027 start)"
+        },
+        "company": {
+          "ok": true,
+          "got": "Cambridge Consultants",
+          "gold": "Cambridge Consultants"
+        },
+        "location": {
+          "ok": true,
+          "got": "Cambridge",
+          "gold": "Cambridge"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": false,
+          "got": "unknown",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 5,
+          "predicted": 7,
+          "gold": 5,
+          "extra": [
+            "You should be comfortable building and debugging complex, real-time systems.",
+            "Driving your own curiosity and proactively building prototypes that demonstrate your ideas."
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 3,
+          "predicted": 4,
+          "gold": 4,
+          "extra": [
+            "Experience in technical realisation of HRI/HCI systems, such as cognitive architectures, multi-modal perception pipelines, or affective computing."
+          ],
+          "missed": [
+            "Experience in technical realisation of HRI/HCI systems"
+          ]
+        }
+      },
+      "extracted": {
+        "title": "Graduate Human-Centric AI Engineer (2027 start)",
+        "company": "Cambridge Consultants",
+        "location": "Cambridge",
+        "must_have": [
+          "An excellent degree or PhD in Computer Science, Robotics, or a related field with emphasis on computational modelling or AI.",
+          "High proficiency in Python and experience with AI/ML frameworks (e.g. PyTorch).",
+          "You should be comfortable building and debugging complex, real-time systems.",
+          "The ability to work independently with the wider team across multiple disciplines.",
+          "Driving your own curiosity and proactively building prototypes that demonstrate your ideas.",
+          "You must be able to work in the UK without restrictions in accordance with UK National Law.",
+          "Able to obtain Security Check (SC) level security clearance."
+        ],
+        "nice_to_have": [
+          "Prior experience of human subject research.",
+          "Experience in technical realisation of HRI/HCI systems, such as cognitive architectures, multi-modal perception pipelines, or affective computing.",
+          "Experience with agentic AI workflows, knowledge graphs, and complex state-machine architectures.",
+          "Development of software for distributed real-time physical systems or robotics (e.g., ROS2)."
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/1088/cambridge-consultants/graduate-job/84899/graduate-human-centric-ai-engineer-2027-start"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-162-thales-graduate-job-85046-2027-s-0e6fd9fc.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "2027 Software Engineering Graduate",
+          "gold": "2027 Software Engineering Graduate"
+        },
+        "company": {
+          "ok": true,
+          "got": "Thales",
+          "gold": "Thales"
+        },
+        "location": {
+          "ok": true,
+          "got": "Crawley (Sussex)",
+          "gold": "Crawley (Sussex)"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "2027-01-07",
+          "gold": "2027-01-07"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "no",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": false,
+          "got": "£34,000 per annum + benefits",
+          "gold": "£34,000 + benefits"
+        },
+        "must_have": {
+          "matched": 4,
+          "predicted": 5,
+          "gold": 4,
+          "extra": [
+            "Limited relevant professional experience"
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 0,
+          "gold": 0,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "2027 Software Engineering Graduate",
+        "company": "Thales",
+        "location": "Crawley (Sussex)",
+        "must_have": [
+          "Completed a degree or on track to achieve a Bachelor's degree in an accepted subject area",
+          "Limited relevant professional experience",
+          "Permanent right to work in the UK",
+          "Able to complete and maintain UK Government security checks including BPSS and Security Clearance (SC)",
+          "Typically lived in the UK continuously for the last five years to be eligible for SC clearance"
+        ],
+        "nice_to_have": [],
+        "deadline": "2027-01-07",
+        "visa_sponsorship": "no",
+        "salary": "£34,000 per annum + benefits",
+        "source_url": "https://www.gradcracker.com/hub/162/thales/graduate-job/85046/2027-software-engineering-graduate"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-169-arup-graduate-job-88299-graduate-0e883844.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate Data & AI Consultant",
+          "gold": "Graduate Data & AI Consultant"
+        },
+        "company": {
+          "ok": true,
+          "got": "Arup",
+          "gold": "Arup"
+        },
+        "location": {
+          "ok": true,
+          "got": "Newcastle",
+          "gold": "Newcastle"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "2026-12-18",
+          "gold": "2026-12-18"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "no",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 4,
+          "predicted": 5,
+          "gold": 22,
+          "extra": [
+            "Must include a copy of academic transcript"
+          ],
+          "missed": [
+            "Analytical thinking",
+            "Problem solving",
+            "Communication skills",
+            "Teamwork and collaboration",
+            "Critical thinking",
+            "Attention to detail",
+            "Adaptability and willingness to learn",
+            "Time and priority management",
+            "Structured approach to work",
+            "Curiosity and continuous improvement",
+            "Exposure to programming, or analytical tools",
+            "Interest in AI, machine learning or advanced analytics",
+            "You care about sustainable development",
+            "You think critically, ask hard questions, and are genuinely open to new approaches.",
+            "You are curious, actively seek feedback, and look for ways to keep developing.",
+            "You’re ready to take on any challenge that comes your way.",
+            "You should be able to start this opportunity on 1 September 2027.",
+            "you must ensure that you are eligible to work permanently in the UK"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 2,
+          "gold": 0,
+          "extra": [
+            "Exposure to programming, or analytical tools",
+            "Interest in AI, machine learning or advanced analytics"
+          ],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate Data & AI Consultant",
+        "company": "Arup",
+        "location": "Newcastle",
+        "must_have": [
+          "A bachelor's degree in a relevant discipline or equivalent qualification or experience",
+          "Full working rights in the country of application",
+          "No more than 12 months of full-time experience in a comparable role",
+          "Recently graduated, or on track to graduate, before employment starts",
+          "Must include a copy of academic transcript"
+        ],
+        "nice_to_have": [
+          "Exposure to programming, or analytical tools",
+          "Interest in AI, machine learning or advanced analytics"
+        ],
+        "deadline": "2026-12-18",
+        "visa_sponsorship": "no",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/169/arup/graduate-job/88299/graduate-data-and-ai-consultant"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-275-lloyds-banking-group-graduate-jo-67d27ecd.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Data Science and AI Graduate Scheme",
+          "gold": "Data Science and AI Graduate Scheme"
+        },
+        "company": {
+          "ok": true,
+          "got": "Lloyds Banking Group",
+          "gold": "Lloyds Banking Group"
+        },
+        "location": {
+          "ok": true,
+          "got": "Bristol; Edinburgh; Halifax; Leeds; London; Manchester",
+          "gold": "Bristol; Edinburgh; Halifax; Leeds; London; Manchester"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "2026-12-14",
+          "gold": "2026-12-14"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "no",
+          "gold": "no"
+        },
+        "salary": {
+          "ok": true,
+          "got": "£48,500 + benefits",
+          "gold": "£48,500 + benefits"
+        },
+        "must_have": {
+          "matched": 2,
+          "predicted": 4,
+          "gold": 2,
+          "extra": [
+            "Python coding experience",
+            "Knowledge of SQL"
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 0,
+          "gold": 1,
+          "extra": [],
+          "missed": [
+            "the ability to be able to demonstrate sound knowledge, understanding and technical skills"
+          ]
+        }
+      },
+      "extracted": {
+        "title": "Data Science and AI Graduate Scheme",
+        "company": "Lloyds Banking Group",
+        "location": "Bristol; Edinburgh; Halifax; Leeds; London; Manchester",
+        "must_have": [
+          "Knowledge of analytical techniques and experience in manipulating and deriving insight from data",
+          "Python coding experience",
+          "Knowledge of SQL",
+          "Ability to use statistical modelling techniques"
+        ],
+        "nice_to_have": [],
+        "deadline": "2026-12-14",
+        "visa_sponsorship": "no",
+        "salary": "£48,500 + benefits",
+        "source_url": "https://www.gradcracker.com/hub/275/lloyds-banking-group/graduate-job/82962/data-science-and-ai-graduate-scheme"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-347-g-research-graduate-job-85468-gr-667e3ed1.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate Machine Learning Engineer",
+          "gold": "Graduate Machine Learning Engineer"
+        },
+        "company": {
+          "ok": true,
+          "got": "G-Research",
+          "gold": "G-Research"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 2,
+          "predicted": 3,
+          "gold": 4,
+          "extra": [
+            "Strong communication and collaboration skills, with the ability to work effectively in a team with complementary expertise"
+          ],
+          "missed": [
+            "Experience in one or more advanced optimisation methods, modern ML techniques, HPC, profiling, model inference",
+            "Strong communication and collaboration skills"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 1,
+          "predicted": 2,
+          "gold": 1,
+          "extra": [
+            "Experience in one or more advanced optimisation methods, modern ML techniques, HPC, profiling, model inference; you don't need to have all of the above"
+          ],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate Machine Learning Engineer",
+        "company": "G-Research",
+        "location": "London",
+        "must_have": [
+          "A current undergraduate, Master's or PhD student in machine learning or a related discipline",
+          "Excellent machine learning reasoning skills, with the ability to develop your own models when standard approaches are insufficient",
+          "Strong communication and collaboration skills, with the ability to work effectively in a team with complementary expertise"
+        ],
+        "nice_to_have": [
+          "Strong object-oriented programming skills and experience working with Python, PyTorch and NumPy",
+          "Experience in one or more advanced optimisation methods, modern ML techniques, HPC, profiling, model inference; you don't need to have all of the above"
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/347/g-research/graduate-job/85468/graduate-machine-learning-engineer"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-578-tpp-graduate-job-88574-graduate--d6850ded.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate AI and Machine Learning Software Engineer",
+          "gold": "Graduate AI and Machine Learning Software Engineer"
+        },
+        "company": {
+          "ok": true,
+          "got": "TPP",
+          "gold": "TPP"
+        },
+        "location": {
+          "ok": true,
+          "got": "Leeds",
+          "gold": "Leeds"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Minimum £60,000 (depending on experience) + benefits",
+          "gold": "Minimum £60,000 (depending on experience) + benefits"
+        },
+        "must_have": {
+          "matched": 2,
+          "predicted": 3,
+          "gold": 2,
+          "extra": [
+            "International equivalents are accepted"
+          ],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 0,
+          "predicted": 0,
+          "gold": 0,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate AI and Machine Learning Software Engineer",
+        "company": "TPP",
+        "location": "Leeds",
+        "must_have": [
+          "2:1 or above at degree level",
+          "AAA at A-level (A in Maths)",
+          "International equivalents are accepted"
+        ],
+        "nice_to_have": [],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Minimum £60,000 (depending on experience) + benefits",
+        "source_url": "https://www.gradcracker.com/hub/578/tpp/graduate-job/88574/graduate-ai-and-machine-learning-software-engineer"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-691-reply-graduate-job-82559-graduat-79a223a6.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Graduate AI Software Developer",
+          "gold": "Graduate AI Software Developer"
+        },
+        "company": {
+          "ok": true,
+          "got": "Reply",
+          "gold": "Reply"
+        },
+        "location": {
+          "ok": true,
+          "got": "London",
+          "gold": "London"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 9,
+          "predicted": 9,
+          "gold": 9,
+          "extra": [],
+          "missed": []
+        },
+        "nice_to_have": {
+          "matched": 1,
+          "predicted": 1,
+          "gold": 1,
+          "extra": [],
+          "missed": []
+        }
+      },
+      "extracted": {
+        "title": "Graduate AI Software Developer",
+        "company": "Reply",
+        "location": "London",
+        "must_have": [
+          "A minimum Bachelor's degree (2:1 or above) in Computer Science, Software Engineering, Artificial Intelligence, Data Science, Mathematics, Physics, or a related technical discipline",
+          "Strong programming skills in languages such as Python, Java, JavaScript, C# or similar",
+          "Passion for software development, AI and emerging technologies",
+          "Understanding of software engineering principles and development methodologies",
+          "Interest in cloud technologies, particularly AWS and Microsoft Azure",
+          "Excellent problem-solving and analytical skills",
+          "Strong communication and collaboration skills",
+          "Flexible attitude towards working across different projects and industries",
+          "Eagerness to learn and build a career in AI and software engineering"
+        ],
+        "nice_to_have": [
+          "Previous experience personal projects, university coursework, internships, hackathons or open-source contributions"
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/691/reply/graduate-job/82559/graduate-ai-software-developer"
+      }
+    },
+    {
+      "page": "www-gradcracker-com-hub-89-cgi-graduate-job-85905-technical--6b6a917b.txt",
+      "fields": {
+        "title": {
+          "ok": true,
+          "got": "Technical Graduate - Applied AI Engineering & Deployment 2027",
+          "gold": "Technical Graduate - Applied AI Engineering & Deployment 2027"
+        },
+        "company": {
+          "ok": true,
+          "got": "CGI",
+          "gold": "CGI"
+        },
+        "location": {
+          "ok": true,
+          "got": "London; Reading",
+          "gold": "London; Reading"
+        },
+        "deadline": {
+          "ok": true,
+          "got": "rolling",
+          "gold": "rolling"
+        },
+        "visa_sponsorship": {
+          "ok": true,
+          "got": "unknown",
+          "gold": "unknown"
+        },
+        "salary": {
+          "ok": true,
+          "got": "Competitive + benefits",
+          "gold": "Competitive + benefits"
+        },
+        "must_have": {
+          "matched": 8,
+          "predicted": 9,
+          "gold": 9,
+          "extra": [
+            "Clear written and verbal communication skills, including the ability to explain technical ideas to different audiences"
+          ],
+          "missed": [
+            "Clear written and verbal communication skills"
+          ]
+        },
+        "nice_to_have": {
+          "matched": 5,
+          "predicted": 5,
+          "gold": 7,
+          "extra": [],
+          "missed": [
+            "An understanding of AI concepts and an interest in applying them to real-world problems.",
+            "An interest in large language models, generative technologies or building AI-enabled applications."
+          ]
+        }
+      },
+      "extracted": {
+        "title": "Technical Graduate - Applied AI Engineering & Deployment 2027",
+        "company": "CGI",
+        "location": "London; Reading",
+        "must_have": [
+          "A minimum 2:2 degree in computer science, mathematics, statistics or another relevant technical subject",
+          "A strong interest in artificial intelligence, machine learning and generative AI",
+          "Experience of software development or programming through your studies, personal projects or work experience",
+          "Strong analytical thinking and a practical approach to solving problems",
+          "Clear written and verbal communication skills, including the ability to explain technical ideas to different audiences",
+          "The ability to collaborate effectively, manage your time and take responsibility for delivering high-quality work",
+          "A willingness to learn new technologies and adapt solutions to different client environments",
+          "Flexibility to travel and work from CGI offices or client sites where required",
+          "Eligibility for Baseline Personnel Security Standard (BPSS) clearance"
+        ],
+        "nice_to_have": [
+          "Exposure to developing, evaluating or applying machine-learning models",
+          "Experience with programming, software engineering principles, version control or application development",
+          "Familiarity with data structures, database management, SQL or relational databases",
+          "Experience analysing data, developing predictive models or using statistical techniques",
+          "The ability to communicate findings through clear visualisations, reports or demonstrations"
+        ],
+        "deadline": "rolling",
+        "visa_sponsorship": "unknown",
+        "salary": "Competitive + benefits",
+        "source_url": "https://www.gradcracker.com/hub/89/cgi/graduate-job/85905/technical-graduate-applied-ai-engineering-and-deployment-2027"
+      }
+    }
+  ]
+}

@@ -6,7 +6,8 @@ scripted by `test_agent.py` (`PipelineTests`), and the token counts are made up 
 tool calls, what each tool hands back, and that a second run on the same link is stopped by the
 duplicate check. The tracker here is a temporary test file, not `data/applications.csv`.
 
-Real runs on real adverts will be added after they have been run.
+Results of real runs on real adverts (model calls, cost, scores) are in the README, under
+"Results".
 
 ```text
 === run 1: python agent.py "看看这个岗位：http://127.0.0.1:44361/job"
