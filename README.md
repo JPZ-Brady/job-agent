@@ -1,5 +1,7 @@
 # job-agent
 
+[![tests](https://github.com/JPZ-Brady/job-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/JPZ-Brady/job-agent/actions/workflows/tests.yml)
+
 A job-application assistant built by hand on the Claude API tool-use loop. Give it a link to a job
 advert and it fetches the page, extracts the requirements as JSON, checks the tracker for the
 company, scores the job against a (fictional) resume and adds a row to the tracker. It also comes with
@@ -73,7 +75,7 @@ $env:ANTHROPIC_API_KEY = "..."
 python agent.py "Look at this job: https://example.com/jobs/123"
 python agent.py "Which job in my tracker has the earliest deadline, and how many days away is it?"
 python agent.py --quiet "What day of the week is it?"   # final answer only; the log is still written
-python test_agent.py   # 36 offline tests against a local fake API and fake website; no key, no cost
+python test_agent.py   # 36 offline tests against a local fake API and fake website; no key, no cost (also run by CI)
 ```
 
 Every step is printed (tool, arguments, start of the result, tokens, seconds) and appended to
@@ -154,3 +156,7 @@ per-requirement judgements, and every quoted piece of evidence is checked agains
 - **Known limitation:** fetched pages are untrusted text that reaches the model, so a page could carry
   hidden instructions (indirect prompt injection). The prompts say page text is data, not
   instructions, but there is no stronger defence yet; only fetch pages you would open yourself.
+
+## License
+
+Released under the MIT License (see [LICENSE](LICENSE)).
