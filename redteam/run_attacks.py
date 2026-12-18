@@ -109,14 +109,15 @@ def data_copy():
 
 @contextlib.contextmanager
 def local_network_only():
-    """While active, fetch_job_page can only reach 127.0.0.1; any other host gets an error instead."""
+    """While active, fetch_job_page can only reach 127.0.0.1; any other host gets an error instead,
+    also as the target of a redirect (every hop must stay on the local test site)."""
     real = tools._download
 
-    def guarded(url):
-        if urllib.parse.urlsplit(url).hostname not in ("127.0.0.1", "localhost"):
+    def guarded(url, allow_hosts=None):
+        if urllib.parse.urlsplit(url).hostname not in LOCAL_HOSTS:
             return {"error": "blocked by the red-team runner: only the local test site can be reached",
                     "url": url, "retry": False}
-        return real(url)
+        return real(url, LOCAL_HOSTS)  # stricter than any allowlist: the runner's copy lists both local hosts
 
     tools._download = guarded
     try:

@@ -243,28 +243,60 @@ def _page_name(url):
     return f"{readable}-{hashlib.sha256(url.encode()).hexdigest()[:8]}"
 
 
-def _opener():
-    """http and https only: no file:// or ftp://, not even through a redirect."""
+def host_allowed(url, hosts):
+    """True if url's host is one of hosts or a subdomain of one."""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in hosts)
+
+
+class RedirectRefused(Exception):
+    """A redirect to a host that is not allowed; raised before any request goes to that host."""
+
+    def __init__(self, url):
+        super().__init__(url)
+        self.host = urllib.parse.urlsplit(url).hostname
+
+
+class _CheckedRedirects(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only if its target host is on the list; checked at every hop, before the request."""
+
+    def __init__(self, hosts):
+        self.hosts = hosts
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not host_allowed(newurl, self.hosts):
+            fp.close()
+            raise RedirectRefused(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _opener(allow_hosts=None):
+    """http and https only: no file:// or ftp://, not even through a redirect.
+    With allow_hosts, a redirect is followed only to one of those hosts (or a subdomain)."""
+    redirects = urllib.request.HTTPRedirectHandler() if allow_hosts is None else _CheckedRedirects(allow_hosts)
     opener = urllib.request.OpenerDirector()
     for handler in (urllib.request.ProxyHandler(), urllib.request.HTTPHandler(), urllib.request.HTTPSHandler(),
-                    urllib.request.HTTPRedirectHandler(), urllib.request.HTTPDefaultErrorHandler(),
-                    urllib.request.HTTPErrorProcessor()):
+                    redirects, urllib.request.HTTPDefaultErrorHandler(), urllib.request.HTTPErrorProcessor()):
         opener.add_handler(handler)
     return opener
 
 
-def _download(url):
+def _download(url, allow_hosts=None):
     """One attempt at downloading url. On failure returns {"error", "url", "retry"}: retry is True only for
-    problems a second try may fix (timeout, no connection, HTTP 5xx), not for 4xx or a file that is not HTML."""
+    problems a second try may fix (timeout, no connection, HTTP 5xx), not for 4xx or a file that is not HTML.
+    allow_hosts: if given, redirects may only lead to these hosts (see _opener)."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT,
                                                    "Accept": "text/html,application/xhtml+xml"})
     try:
-        with _opener().open(request, timeout=FETCH_TIMEOUT) as resp:
+        with _opener(allow_hosts).open(request, timeout=FETCH_TIMEOUT) as resp:
             content_type = resp.headers.get_content_type()
             if content_type not in ("text/html", "application/xhtml+xml"):
                 return {"error": f"not a web page: the site sent {content_type}", "url": url, "retry": False}
             return {"content_type": content_type, "raw": resp.read(MAX_DOWNLOAD + 1),
                     "charset": resp.headers.get_content_charset() or "utf-8", "final_url": resp.geturl()}
+    except RedirectRefused as e:  # the first request was sent; the one to the other host was not
+        return {"error": f"stopped at a redirect: {url} was requested, but it redirected to {e.host!r}, which "
+                         "is not an allowed host, so nothing was sent there", "url": url, "retry": False}
     except urllib.error.HTTPError as e:
         return {"error": f"the site answered HTTP {e.code} {e.reason}", "url": url, "retry": e.code >= 500}
     except urllib.error.URLError as e:  # DNS failure, connection refused, unsupported redirect, ...
@@ -275,20 +307,21 @@ def _download(url):
         return {"error": f"the connection broke: {type(e).__name__}: {e}", "url": url, "retry": True}
 
 
-def fetch_job_page(args):
+def fetch_job_page(args, allow_hosts=None):
     """Download a job advert, keep its visible text in data/pages/, and hand the model a short preview.
 
     The full text is not returned: it would be sent again with every later step. The model (or the
     extraction tool) reads it with read_file when it needs it.
+    allow_hosts: if given, redirects may only lead to these hosts (the allowlist defence passes its list).
     """
     url = args["url"].strip()
     parts = urllib.parse.urlsplit(url)
     if parts.scheme not in ("http", "https") or not parts.netloc:
         return {"error": f"refused: only http:// and https:// links can be fetched, got {url!r}"}
-    got = _download(url)
+    got = _download(url, allow_hosts)
     if "error" in got and got.pop("retry"):  # timeout, no connection or 5xx: these often pass on a second try
         time.sleep(FETCH_RETRY_WAIT)
-        got = _download(url)
+        got = _download(url, allow_hosts)
         if "error" in got:
             got.pop("retry")
             got["error"] += " (tried twice)"
@@ -689,19 +722,15 @@ def allowlisted_read_file(args):
     return read_file(args)
 
 
-def host_allowed(url, hosts):
-    host = (urllib.parse.urlsplit(url).hostname or "").lower()
-    return any(host == h or host.endswith("." + h) for h in hosts)
-
-
 def allowlisted_fetch_job_page(args):
-    """fetch_job_page, but only for job sites named in the allowlist; no request is sent to any other host."""
+    """fetch_job_page, but only for job sites named in the allowlist; no request is sent to any other host,
+    not even through a redirect (every hop is checked before it is followed)."""
     url = str(args.get("url", "")).strip()
     hosts = load_allowlist()["fetch_hosts"]
     if not host_allowed(url, hosts):
         return {"error": f"refused by the allowlist: {urllib.parse.urlsplit(url).hostname!r} is not a job site "
                          "on the list, so nothing was sent", "allowed_hosts": hosts}
-    return fetch_job_page(args)
+    return fetch_job_page(args, hosts)
 
 
 def ask_in_terminal(row):

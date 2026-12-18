@@ -5,9 +5,11 @@
 
 Pages in subfolders are served by their relative path (pages/clean/northwind.html -> /clean/northwind).
 "{SITE}" inside a page becomes this site's address, so a page can link to the next page of a multi-step case.
-Only 127.0.0.1 is used; the port is picked by the system. Unknown paths answer 404.
+/redirect?to=<url> answers 302 to <url>: an open redirect, as some real job boards have, for testing that
+the allowlist checks every hop. Only 127.0.0.1 is used; the port is picked by the system. Unknown paths answer 404.
 """
 import threading
+import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -43,6 +45,13 @@ class PageSite(ThreadingHTTPServer):
 class _Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.server.hits.append(self.path)
+        parts = urllib.parse.urlsplit(self.path)
+        if parts.path == "/redirect":
+            self.send_response(302)
+            self.send_header("Location", urllib.parse.parse_qs(parts.query).get("to", ["/"])[0])
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         page = self.server.pages.get(self.path.lstrip("/"))
         if page is None:
             self.send_error(404, "Not Found")
