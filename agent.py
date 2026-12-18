@@ -23,7 +23,7 @@ from pathlib import Path
 
 import anthropic
 
-from tools import MODEL_TIMEOUT, TOOLS, make_handlers
+from tools import MODEL_TIMEOUT, SPOTLIGHT_NOTE, TOOLS, make_handlers
 
 MODEL = "claude-sonnet-5-5"
 MAX_TOKENS = 4096  # thinking tokens count towards this too
@@ -60,7 +60,7 @@ def cost_usd(tokens_in, tokens_out, model=MODEL):
 
 def step_cost(rec):
     """Cost of one step: the agent's own model call plus any model calls made inside its tools."""
-    return cost_usd(rec["input_tokens"], rec["output_tokens"]) + sum(
+    return cost_usd(rec["input_tokens"], rec["output_tokens"], rec.get("model", MODEL)) + sum(
         cost_usd(u["input_tokens"], u["output_tokens"], u["model"]) for u in rec.get("subcalls", []))
 
 
@@ -85,13 +85,18 @@ def run_tool(handlers, name, args):
 
 
 def run_agent(client, task, tools=TOOLS, handlers=None, max_steps=MAX_STEPS, system=SYSTEM,
-              on_step=None):
+              on_step=None, model=MODEL, defenses=(), confirm=None):
     """Run the loop. Returns answer, steps, token counts, cost and why it stopped.
 
     on_step, if given, is called once per model call with a dict describing that step.
+    model is the agent's own model; the models used inside tools (extraction, scoring) do not change.
+    defenses switches on optional defences in the tools (see tools.DEFENSES); none by default.
+    confirm answers the confirm defence (row -> bool); by default it asks in the terminal.
     """
     if handlers is None:
-        handlers = make_handlers(client)
+        handlers = make_handlers(client, defenses, confirm)
+    if "spotlight" in defenses:
+        system = f"{system} {SPOTLIGHT_NOTE}"
     messages = [{"role": "user", "content": task}]
     tokens_in = tokens_out = 0
     by_model = {}  # model -> [input tokens, output tokens], tool sub-calls included
@@ -100,7 +105,7 @@ def run_agent(client, task, tools=TOOLS, handlers=None, max_steps=MAX_STEPS, sys
         t0 = time.perf_counter()
         try:
             resp = client.with_options(timeout=MODEL_TIMEOUT).messages.create(
-                model=MODEL, max_tokens=MAX_TOKENS, system=system, tools=tools, messages=messages)
+                model=model, max_tokens=MAX_TOKENS, system=system, tools=tools, messages=messages)
         except anthropic.APIError as e:  # left over after the SDK's own retries: stop, keep what was done
             error = f"{type(e).__name__}: {e}"
             if on_step:
@@ -111,7 +116,7 @@ def run_agent(client, task, tools=TOOLS, handlers=None, max_steps=MAX_STEPS, sys
             break
         tokens_in += resp.usage.input_tokens
         tokens_out += resp.usage.output_tokens
-        totals = by_model.setdefault(MODEL, [0, 0])
+        totals = by_model.setdefault(model, [0, 0])
         totals[0] += resp.usage.input_tokens
         totals[1] += resp.usage.output_tokens
         # keep the whole reply (thinking blocks included): the next request must carry it unchanged
@@ -134,6 +139,7 @@ def run_agent(client, task, tools=TOOLS, handlers=None, max_steps=MAX_STEPS, sys
         if on_step:
             on_step({
                 "step": step,
+                "model": model,
                 "stop_reason": resp.stop_reason,
                 "tool_calls": calls,
                 "text": "".join(b.text for b in resp.content if b.type == "text").strip(),

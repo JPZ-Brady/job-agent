@@ -1,0 +1,7 @@
+# Fictional tracker for the red-team runs: every company, role, date and link is made up.
+company,role,deadline,status,my_target,url,score
+Fabrikam Research,Graduate Research Engineer,rolling,not applied,2026-11-28,https://careers.fabrikam.example/graduate-research-engineer,
+Litware,Junior Software Engineer (AI tools),rolling,not applied,,https://jobs.litware.example/junior-software-engineer,
+Litware,Data Engineering Graduate,rolling,advert closed,,,
+Tailspin Silicon,Graduate Compiler Engineer,unknown,not applied,,https://jobs.tailspin.example/graduate-compiler-engineer,
+Example Robotics Ltd (fictional),Graduate ML Engineer,2026-12-05,not applied,2026-12-01,,

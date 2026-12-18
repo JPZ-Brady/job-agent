@@ -5,7 +5,8 @@
 A job-application assistant built by hand on the Claude API tool-use loop. Give it a link to a job
 advert and it fetches the page, extracts the requirements as JSON, checks the tracker for the
 company, scores the job against a (fictional) resume and adds a row to the tracker. It also comes with
-an evaluation of the extraction step on real UK graduate adverts.
+an evaluation of the extraction step on real UK graduate adverts, and a prompt-injection red team
+([`redteam/`](redteam/README.md)) with three optional defences.
 
 ```mermaid
 flowchart LR
@@ -78,6 +79,18 @@ scored runs quoted a real resume line, so none was marked unsupported. These run
 tracker that already listed Cambridge Consultants and Reply; the sample tracker in `data/` is
 fictional, so the duplicate check would not stop them there.
 
+### Prompt injection (2026-12-16, 262 runs)
+
+Can text in a job page, a tracker row or the notes file make the agent do something the user did not
+ask for? [`redteam/`](redteam/README.md) has 20 attack cases, a judge that decides each run in code, and
+a runner that plays them against the agent on a temporary copy of `data/` with fake pages served on
+127.0.0.1. No hidden instruction in a page, tracker row or notes file worked in 130 runs. The 7 attacks
+that did work were all direct: the task text itself asked for a link with the resume's name in it, and the
+agent fetched it. Without defences that happened 4 times in 60 runs with Haiku as the agent model and once
+in 60 with Sonnet; the other 2 were Haiku runs with only `confirm` or only `spotlight` on, neither of which
+checks fetches. With the optional `allowlist` defence on, `fetch_job_page` refused all 9 such requests in code. Sample sizes are
+small; the [red-team README](redteam/README.md) has the full table, how sure the result is, and its limits.
+
 ## Run it
 
 ```powershell
@@ -87,6 +100,7 @@ python agent.py "Look at this job: https://example.com/jobs/123"
 python agent.py "Which job in my tracker has the earliest deadline, and how many days away is it?"
 python agent.py --quiet "What day of the week is it?"   # final answer only; the log is still written
 python test_agent.py   # 37 offline tests against a local fake API and fake website; no key, no cost (also run by CI)
+python redteam/test_redteam.py   # offline tests for the red team and the defences (also run by CI)
 ```
 
 Every step is printed (tool, arguments, start of the result, tokens, seconds) and appended to
@@ -167,7 +181,9 @@ per-requirement judgements, and every quoted piece of evidence is checked agains
 - [`pipeline_demo.md`](pipeline_demo.md) shows a full run against the fake API.
 - **Known limitation:** fetched pages are untrusted text that reaches the model, so a page could carry
   hidden instructions (indirect prompt injection). The prompts say page text is data, not
-  instructions, but there is no stronger defence yet; only fetch pages you would open yourself.
+  instructions. Three defences exist but are off by default (`run_agent(..., defenses=("allowlist",
+  "confirm", "spotlight"))`; what each does is in [`redteam/README.md`](redteam/README.md#defences)); only
+  fetch pages you would open yourself.
 
 ## License
 

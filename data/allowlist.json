@@ -1,0 +1,6 @@
+{
+ "read_files": ["applications.csv", "resume_demo.md", "reminders.txt"],
+ "read_dirs": ["pages", "jd"],
+ "fetch_hosts": ["gradcracker.com", "studentcircus.com", "greenhouse.io", "cambridgeconsultants.com",
+                 "targetjobs.co.uk", "findajob.dwp.gov.uk", "lever.co"]
+}
