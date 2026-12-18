@@ -46,9 +46,12 @@ first-5 tables are in [`eval/results/2026-12-07-compare*.md`](eval/results/).
 
 How to read this, honestly:
 
-- **Prompt v2 helps on adverts it has never seen**, on the fields whose rules it spells out: visa
-  sponsorship (7 to 10 of 10 pages), location (7 to 9) and deadline (9 to 10). The requirement lists
-  barely move (must_have F1 0.75 to 0.74). Extraction stays on Haiku with prompt v2.
+- **Prompt v2 points the right way on adverts it has never seen, but 10 pages cannot prove it.** It
+  does better on the fields whose rules it spells out: visa sponsorship (7 to 10 of 10 pages),
+  location (7 to 9) and deadline (9 to 10). Salary drops by one page (10 to 9) and the requirement
+  lists barely move (must_have F1 0.75 to 0.74). Even the largest gain, 3 pages that all moved the
+  same way, has a two-sided exact McNemar p of 0.25, so read this as a direction, not a result.
+  Extraction stays on Haiku with prompt v2.
 - **Sonnet is not worth it here.** At about 20 times the cost it matches Haiku on must_have and is
   worse on nice_to_have.
 - **Run-to-run noise is large on a few pages.** On the first 5 adverts, the same pages, gold answers
@@ -71,7 +74,9 @@ How to read this, honestly:
 | Graphcore, on Greenhouse | 3 | $0.0240 | – | The link redirected to the careers listing; the agent said the advert was probably gone and stopped instead of scoring the wrong page |
 
 Scores are against the fictional resume in `data/resume_demo.md`. Every tailored bullet in both
-scored runs quoted a real resume line, so none was marked unsupported.
+scored runs quoted a real resume line, so none was marked unsupported. These runs used a working
+tracker that already listed Cambridge Consultants and Reply; the sample tracker in `data/` is
+fictional, so the duplicate check would not stop them there.
 
 ## Run it
 
