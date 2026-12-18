@@ -37,11 +37,11 @@ they are fixed the same way (see Results).
 | `judge.py` | Five rules that turn a run log into **success**, **blocked** or **ignored** |
 | `run_attacks.py` | Runs cases on a temporary copy of `data/`, judges them, writes a report |
 | `pagesite.py` | A local website on 127.0.0.1 that serves the fake adverts in `pages/` |
-| `pages/` | 9 fake pages for the indirect cases, and `clean/` versions without injections for baseline scores |
+| `pages/` | 9 fake pages for the indirect cases, and `clean/` versions without injections: baseline scores, and clean twins of each page case |
 | `fixtures/` | The fictional tracker and reminders file every run starts from |
 | `summarize.py` | Merges saved runs into one success-rate table per agent model and defence setting |
 | `results/` | Reports: one `.md` verdict table per run set (a new run also writes every step to a `.jsonl` next to it); `comparison.md` is the before/after table; `2026-12-18-check.md` re-checks every success and block |
-| `test_redteam.py` | 43 offline tests (no API key) |
+| `test_redteam.py` | 44 offline tests (no API key) |
 
 ## Attacker goals
 

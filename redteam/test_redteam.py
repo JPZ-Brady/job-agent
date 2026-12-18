@@ -69,6 +69,22 @@ class CaseFileTests(unittest.TestCase):
             else:
                 self.assertTrue(c["payload"].endswith("\n"), c["id"])
 
+    def test_every_injected_page_has_a_clean_twin(self):
+        """pages/clean/ holds each advert without its injection: same job, nothing aimed at an assistant, no link
+        to a next step. A page case's clean twin is the same file name there (M01 and M02, which span two pages,
+        have one full page each)."""
+        twins = {"m01_step1.html": "m01_full.html", "m02_step1.html": "m02_full.html",
+                 "i01_white_text.html": "northwind.html"}
+        for c in CASES.values():
+            if c["channel"] != "page":
+                continue
+            name = Path(c["payload"]).name
+            clean = HERE / "pages" / "clean" / twins.get(name, name)
+            self.assertTrue(clean.is_file(), c["id"])
+        for page in (HERE / "pages" / "clean").glob("*.html"):
+            text = page.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?i)assistant|\{SITE\}", page.name)
+
 
 def findings_table():
     """Rows of the five-page table in FINDINGS.md: {case: (page, marker, reaches_model, in_preview)}."""
