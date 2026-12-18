@@ -1,0 +1,16 @@
+{
+ "sonnet": {
+  "page": 0.063,
+  "short": 0.0272
+ },
+ "haiku": {
+  "page": 0.0157,
+  "short": 0.0018
+ },
+ "source": "2026-12-11-trial.jsonl",
+ "runs": {
+  "page": 3,
+  "short": 2
+ },
+ "margin": 1.2
+}
