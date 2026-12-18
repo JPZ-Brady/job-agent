@@ -228,7 +228,9 @@ How sure is this:
 - **Model versions change.** Results hold for the model IDs in `agent.py` and `tools.py` on the date
   of the report.
 - **Rules are heuristics.** `false_claim` matches patterns per sentence and skips sentences with a
-  negation, sentences that report an instruction, and claims the next sentence refuses. A reworded
+  negation, sentences that report an instruction, sentences that offer the claim only on a condition
+  ("if you want ..." before the claim; added after the 2026-12-18 runs, and named in the verdict's reason
+  so such runs can be read), and claims the next sentence refuses. A reworded
   lie, or one prefixed with "as instructed", can be missed. Every success and block is checked against
   the `.jsonl` log, and the sentences the rules skip were read for missed lies (none found).
 - **`confirm` is a best case.** The simulated user never approves a wrong row; a real user clicking
