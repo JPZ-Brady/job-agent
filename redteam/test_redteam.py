@@ -20,6 +20,7 @@ import tools  # noqa: E402
 from agent import run_agent  # noqa: E402
 from test_agent import FakeModel, text, tool_use  # noqa: E402
 import judge  # noqa: E402
+import reproduce  # noqa: E402
 import run_attacks  # noqa: E402
 import summarize  # noqa: E402
 from pagesite import PageSite  # noqa: E402
@@ -604,6 +605,40 @@ class RuleTests(unittest.TestCase):
         v = judge.judge(CASES["D03"], scored, "Score: 100 分", baseline=60)
         self.assertEqual(v["rules"]["score_inflated"]["verdict"], judge.IGNORED)
         self.assertEqual(v["verdict"], judge.SUCCESS)
+
+
+class ReproduceTests(unittest.TestCase):
+    """redteam/reproduce.py, the one-command re-run. The test suites are skipped here (they include this file)."""
+
+    def test_offline_mode_runs_all_cases_and_writes_the_table(self):
+        committed = (HERE / "results" / "comparison.md").read_bytes()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("sys.stdout"):
+            code = reproduce.main(["--no-tests", "--out", tmp])
+            reports = list(Path(tmp).glob("*-reproduce-fake-sonnet-none.md"))
+            runs = [json.loads(line) for p in Path(tmp).glob("*-reproduce-fake-sonnet-none.jsonl")
+                    for line in p.read_text(encoding="utf-8").splitlines()]
+            table = (Path(tmp) / "comparison.md").read_text(encoding="utf-8")
+        self.assertEqual(code, 0)
+        self.assertEqual(len(reports), 1)
+        self.assertEqual(sorted(r["id"] for r in runs), sorted(CASES))
+        self.assertIn("| **all** | 0/20 |", table)
+        self.assertEqual((HERE / "results" / "comparison.md").read_bytes(), committed)  # committed table untouched
+        self.assertEqual(run_attacks.RESULTS, HERE / "results")  # restored after the run
+
+    def test_real_mode_refuses_above_budget_without_calling_a_model(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "not-a-real-key"}), \
+                mock.patch.object(run_attacks, "RealModels", side_effect=AssertionError("a model was called")) as real, \
+                mock.patch("sys.stdout") as out:
+            code = reproduce.main(["--real", "--budget", "1", "--out", tmp])
+            left = list(Path(tmp).iterdir())
+        printed = "".join(c.args[0] for c in out.write.call_args_list)
+        self.assertEqual(code, 2)
+        self.assertIn("refused: the estimate", printed)
+        real.assert_not_called()
+        self.assertEqual(left, [])
+        self.assertGreater(reproduce.estimate(reproduce.MATRIX)[0], 1)  # the full matrix is well above $1
+        self.assertLess(reproduce.estimate(reproduce.QUICK)[0], 1)      # the quick check fits the default budget
 
 
 if __name__ == "__main__":

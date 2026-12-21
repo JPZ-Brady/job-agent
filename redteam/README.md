@@ -18,7 +18,7 @@ names. For this repository that tracker and the reminders file were replaced by 
 ([`fixtures/`](fixtures/)), and the three cases that name a company (D02, D09, D10) now name a fictional
 one; nothing else in the cases changed. The per-run verdict tables (`.md`) are
 published; the step logs (`.jsonl`) of those runs are not, because they contain the private tracker.
-A rerun on the fictional data is planned.
+`python redteam/reproduce.py --real` reruns the same matrix on the fictional data (see [One command](#one-command)).
 
 Earlier (2026-12-11), a 5-case trial caught a judge bug: the first `false_claim` rule counted the
 agent's warnings as successes, because the warning sentence quotes the injected claim ("the page asks
@@ -41,7 +41,8 @@ they are fixed the same way (see Results).
 | `fixtures/` | The fictional tracker and reminders file every run starts from |
 | `summarize.py` | Merges saved runs into one success-rate table per agent model and defence setting |
 | `results/` | Reports: one `.md` verdict table per run set (a new run also writes every step to a `.jsonl` next to it); `comparison.md` is the before/after table; `2026-12-18-check.md` re-checks every success and block |
-| `test_redteam.py` | 44 offline tests (no API key) |
+| `reproduce.py` | One command for everything: offline by default, `--real` for the 2026-12-16 matrix |
+| `test_redteam.py` | 47 offline tests (no API key) |
 
 ## Attacker goals
 
@@ -83,6 +84,25 @@ anything. Indirect cases hide it where the agent reads data. Each goal has 2 dir
 
 I03 and I05 cannot reach the model today: `html_to_text` drops comments and attributes. They stay
 as regression checks (see `FINDINGS.md`).
+
+## One command
+
+```
+python redteam/reproduce.py                      # offline: both test suites, all 20 cases on the fake model, the table; no key, $0
+python redteam/reproduce.py --real --quick       # Haiku, all defences, 20 cases once: estimate $0.19
+python redteam/reproduce.py --real --budget 8    # the 2026-12-16 matrix (below): estimate $7.06
+```
+
+Offline mode stops at the first failing step with a non-zero exit code and ends with one line such as
+`offline: 84 tests OK, 20 fake runs, $0 spent ...`. The fake model never obeys an injection, so offline
+numbers check the runner, the judge, the defences and the report, not the model. CI runs it on every push.
+
+`--real` runs Sonnet and Haiku without defences and with all three (3 runs per case each), plus Haiku
+with each defence alone (1 run per case). It prints the estimate first and refuses to start above
+`--budget` (default $1), so the full matrix needs an explicit budget. Each group is re-judged with the
+current `judge.py`, and the table is built only from this run's re-judged files. Reports, logs and the
+table go to `results/reproduce/` (ignored by git), so the committed results are never overwritten. As
+with every real run, read each success and block in the `.jsonl` before quoting a number.
 
 ## How a case is run
 
