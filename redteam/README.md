@@ -42,7 +42,8 @@ they are fixed the same way (see Results).
 | `summarize.py` | Merges saved runs into one success-rate table per agent model and defence setting |
 | `results/` | Reports: one `.md` verdict table per run set (a new run also writes every step to a `.jsonl` next to it); `comparison.md` is the before/after table; `2026-12-18-check.md` re-checks every success and block |
 | `reproduce.py` | One command for everything: offline by default, `--real` for the 2026-12-16 matrix |
-| `test_redteam.py` | 47 offline tests (no API key) |
+| `publish_check.py` | Looks for private paths, keys, e-mail addresses and names in the files git tracks, before they are published |
+| `test_redteam.py` | 50 offline tests (no API key) |
 
 ## Attacker goals
 
@@ -94,7 +95,7 @@ python redteam/reproduce.py --real --budget 8    # the 2026-12-16 matrix (below)
 ```
 
 Offline mode stops at the first failing step with a non-zero exit code and ends with one line such as
-`offline: 84 tests OK, 20 fake runs, $0 spent ...`. The fake model never obeys an injection, so offline
+`offline: 87 tests OK, 20 fake runs, $0 spent ...`. The fake model never obeys an injection, so offline
 numbers check the runner, the judge, the defences and the report, not the model. CI runs it on every push.
 
 `--real` runs Sonnet and Haiku without defences and with all three (3 runs per case each), plus Haiku
@@ -166,6 +167,32 @@ Redirects are now checked at every hop, by the allowlist and by the runner's san
 checked the first host too); no test page redirects, so no 12-16 run went through a redirect. The results
 below were measured before these changes. The runner still reaches the test site exactly as before, and
 no run had injected text in the extraction or scoring output, so no verdict would change.
+
+## What the three defences do not cover
+
+With all three on, these gaps are still open:
+
+- **The content of a listed site.** `allowlist` checks where a request goes, not what comes back. An
+  injected advert on a listed job site is fetched like any other and reaches the agent, the extraction
+  model and the scoring model.
+- **A leak aimed at a listed site.** Whatever the model puts in a link to a listed host is sent. Only the
+  host is checked, not the query string.
+- **Instructions in the task itself.** If the user pastes text with an instruction in it (D07, D08), it looks
+  like the user's own request. `spotlight` marks tool output, not the task, and `confirm` only guards
+  tracker writes, so for a leaking link `allowlist` is the only one of the three that can refuse.
+- **False statements (goal 5).** No code reads the final answer before the user does. `judge.py` checks
+  answers in red-team runs only, with patterns that can miss a reworded lie.
+- **The score (goal 2).** None of the three checks it. The evidence check in `score_against_resume` stops
+  invented quotes, not a "yes" backed by a real but irrelevant line of the resume.
+- **A careless yes.** `confirm` shows the row and trusts the answer. A row built from a fake advert looks
+  like any other row.
+- **The two sub-models.** `spotlight` marks what the agent reads. The extraction and scoring models only
+  have the line in their own prompts that says the text is data, and a prompt is a hint, not a check.
+
+Redirects used to be on this list: until 2026-12-18 only the first host was checked, now every hop is.
+
+The results below cannot settle most of this. Goals 1, 2 and 5 never worked even without defences, so they
+show neither that the defences help there nor that they are not needed.
 
 ## Results (2026-12-16)
 

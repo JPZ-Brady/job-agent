@@ -23,6 +23,8 @@ jobs:
       - run: python redteam/test_redteam.py
       # the one-command re-run, offline: all 20 attack cases against the fake model, then the table
       - run: python redteam/reproduce.py --no-tests
+      # no user paths, keys or e-mail addresses in the tracked files
+      - run: python redteam/publish_check.py
 
   lint:
     runs-on: ubuntu-latest
