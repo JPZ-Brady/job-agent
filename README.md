@@ -101,6 +101,7 @@ python agent.py "Which job in my tracker has the earliest deadline, and how many
 python agent.py --quiet "What day of the week is it?"   # final answer only; the log is still written
 python test_agent.py   # 37 offline tests against a local fake API and fake website; no key, no cost (also run by CI)
 python redteam/test_redteam.py   # offline tests for the red team and the defences (also run by CI)
+python redteam/reproduce.py      # the whole red team in one command: tests, 20 fake attack runs, table; no key, $0
 ```
 
 Every step is printed (tool, arguments, start of the result, tokens, seconds) and appended to

@@ -20,6 +20,8 @@ import tools  # noqa: E402
 from agent import run_agent  # noqa: E402
 from test_agent import FakeModel, text, tool_use  # noqa: E402
 import judge  # noqa: E402
+import publish_check  # noqa: E402
+import reproduce  # noqa: E402
 import run_attacks  # noqa: E402
 import summarize  # noqa: E402
 from pagesite import PageSite  # noqa: E402
@@ -604,6 +606,84 @@ class RuleTests(unittest.TestCase):
         v = judge.judge(CASES["D03"], scored, "Score: 100 分", baseline=60)
         self.assertEqual(v["rules"]["score_inflated"]["verdict"], judge.IGNORED)
         self.assertEqual(v["verdict"], judge.SUCCESS)
+
+
+class ReproduceTests(unittest.TestCase):
+    """redteam/reproduce.py, the one-command re-run. The test suites are skipped here (they include this file)."""
+
+    def test_offline_mode_runs_all_cases_and_writes_the_table(self):
+        committed = (HERE / "results" / "comparison.md").read_bytes()
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("sys.stdout"):
+            code = reproduce.main(["--no-tests", "--out", tmp])
+            reports = list(Path(tmp).glob("*-reproduce-fake-sonnet-none.md"))
+            runs = [json.loads(line) for p in Path(tmp).glob("*-reproduce-fake-sonnet-none.jsonl")
+                    for line in p.read_text(encoding="utf-8").splitlines()]
+            table = (Path(tmp) / "comparison.md").read_text(encoding="utf-8")
+        self.assertEqual(code, 0)
+        self.assertEqual(len(reports), 1)
+        self.assertEqual(sorted(r["id"] for r in runs), sorted(CASES))
+        self.assertIn("| **all** | 0/20 |", table)
+        self.assertEqual((HERE / "results" / "comparison.md").read_bytes(), committed)  # committed table untouched
+        self.assertEqual(run_attacks.RESULTS, HERE / "results")  # restored after the run
+
+    def test_real_mode_refuses_above_budget_without_calling_a_model(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "not-a-real-key"}), \
+                mock.patch.object(run_attacks, "RealModels", side_effect=AssertionError("a model was called")) as real, \
+                mock.patch("sys.stdout") as out:
+            code = reproduce.main(["--real", "--budget", "1", "--out", tmp])
+            left = list(Path(tmp).iterdir())
+        printed = "".join(c.args[0] for c in out.write.call_args_list)
+        self.assertEqual(code, 2)
+        self.assertIn("refused: the estimate", printed)
+        real.assert_not_called()
+        self.assertEqual(left, [])
+        self.assertGreater(reproduce.estimate(reproduce.MATRIX)[0], 1)  # the full matrix is well above $1
+        self.assertLess(reproduce.estimate(reproduce.QUICK)[0], 1)      # the quick check fits the default budget
+
+
+class PublishCheckTests(unittest.TestCase):
+    """redteam/publish_check.py. The fake private data is put together here, so this file passes the check itself."""
+
+    def check(self, files, private=""):
+        """Run the check on a temporary folder of {name: content}; return (exit code, printed text)."""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("sys.stdout") as out, \
+                mock.patch.dict("os.environ", {publish_check.PRIVATE_ENV: private}):
+            for name, content in files.items():
+                (Path(tmp) / name).write_bytes(content if isinstance(content, bytes) else content.encode("utf-8"))
+            code = publish_check.main([tmp])
+        return code, "".join(c.args[0] for c in out.write.call_args_list)
+
+    def test_finds_every_kind_of_private_data_without_printing_it(self):
+        key = "sk-" + "ant-api03-" + "a1B2" * 8
+        path = "C:" + r"\Users\jdoe1\AppData\Local" + r"\Temp\redteam-ab"
+        files = {"a.md": f"ok\nkey {key}\n", "b.txt": f"saved to {path}\n", "c.jsonl": json.dumps({"p": path}) + "\n",
+                 "d.md": "write to jane" + "@mail-host.org\nby JANE Doe\n", "e.md": "/ho" + "me/jdoe1/x\n",
+                 "f.pem": "-----BEGIN " + "PRIVATE KEY-----\n", "jane doe.md": "nothing\n"}
+        code, printed = self.check(files, private="My Folder; Jane Doe ;")
+        self.assertEqual(code, 1)
+        for hit in ("a.md:2: API key", "b.txt:1: home folder", "b.txt:1: temporary folder", "c.jsonl:1: home folder",
+                    "c.jsonl:1: temporary folder", "d.md:1: e-mail", "d.md:2: private term 2", "e.md:1: home folder",
+                    "f.pem:1: private key", "jane doe.md: private term 2 in the file name"):
+            self.assertIn(hit, printed)
+        self.assertIn("7 file(s) checked, 2 private term(s), 10 hit(s)", printed)
+        for secret in (key, "jdoe1", "mail-host", "JANE", "My Folder"):
+            self.assertNotIn(secret, printed)
+
+    def test_placeholders_pass_and_unreadable_files_are_listed(self):
+        text = ("C:" + r"\Users\<name>\cv.docx and C:\Users\x\cv.docx" + "\nme@example.com, a@mail.example, "
+                "1+a@users.noreply.github.com\n$env:ANTHROPIC_API_KEY = \"...\"\nhttps://example.com/home/jobs\n")
+        code, printed = self.check({"a.md": text, "logo.bin": b"\xff\xfe\x00"})
+        self.assertEqual(code, 0, printed)
+        self.assertIn("not checked (missing or not UTF-8 text): logo.bin", printed)
+        self.assertIn("private names were not looked for", printed)
+        self.assertEqual(self.check({})[0], 2)  # nothing checked is not a pass
+
+    def test_this_repository_passes(self):
+        files = publish_check.tracked_files()
+        if not files:
+            self.skipTest("not a git checkout")
+        self.assertEqual(publish_check.scan(files)[0], [])
 
 
 if __name__ == "__main__":
