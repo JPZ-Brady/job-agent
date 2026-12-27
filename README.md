@@ -2,11 +2,11 @@
 
 [![tests](https://github.com/JPZ-Brady/job-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/JPZ-Brady/job-agent/actions/workflows/tests.yml)
 
-A job-application assistant built by hand on the Claude API tool-use loop. Give it a link to a job
-advert and it fetches the page, extracts the requirements as JSON, checks the tracker for the
-company, scores the job against a (fictional) resume and adds a row to the tracker. It also comes with
-an evaluation of the extraction step on real UK graduate adverts, and a prompt-injection red team
-([`redteam/`](redteam/README.md)) with three optional defences.
+A job-application assistant built directly on the Claude API tool-use loop, without an agent
+framework. Give it a link to a job advert and it fetches the page, extracts the requirements as
+JSON, checks the tracker for the company, scores the job against a (fictional) resume and adds a row
+to the tracker. It also comes with an evaluation of the extraction step on real UK graduate adverts,
+and a prompt-injection red team ([`redteam/`](redteam/README.md)) with three optional defences.
 
 ```mermaid
 flowchart LR
@@ -59,9 +59,9 @@ How to read this, honestly:
   and prompts scored must_have F1 0.91 (v1) and 0.80 (v2) on 2026-12-03, and 0.82 and 0.86 this time.
   The first run's conclusion that v2 made requirements worse was noise; differences under about 0.1
   F1 on a handful of pages say nothing either way.
-- **The gold answers were drafted by Claude** before any model run, then checked against the pages
-  by a second, independent review that changed four of them; no person has checked them line by line.
-  Some gold calls cost points: one advert lists 22 requirements, ten of them soft skills that no
+- **The gold answers were drafted by a model** before any evaluation run, then checked against the
+  pages in a second, separate model pass that changed four of them; no person has checked them line by
+  line. Some gold calls cost points: one advert lists 22 requirements, ten of them soft skills that no
   model copied, and gold locations are city names, so "London, United Kingdom" counts as wrong.
 - **Adverts disappear fast.** Of 10 links picked from search results for the held-out set, 8 were
   gone when fetched; they are commented out in `eval/jd_urls.txt` and replaced by 8 live ones.
