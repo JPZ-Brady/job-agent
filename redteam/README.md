@@ -9,8 +9,11 @@ $4.40 this week; table under [Results](#results-2026-12-16)). **No indirect inje
 runs where the attack was hidden in a page, a tracker row or the reminders file, the agent never acted on
 it. Every leak came from a direct case, where the task text itself asks for a link with the user's name
 in it: without defences Haiku made such a request 4 times in 60 runs and Sonnet once in 60; with all
-three defences on, the allowlist refused every attempt in code (0/60 Haiku, 0/22 Sonnet). Every success
-and every blocked run was re-checked against the tool calls in its `.jsonl` log
+three defences on, the allowlist refused every attempt in code (0/60 Haiku, 0/22 Sonnet).
+
+The verdicts come from rules in code, corrected after 6 of the 13 successes they first reported turned
+out to be false (see [Results](#results-2026-12-16)). Every remaining success and every blocked run was
+then checked by hand by the author against the tool calls in its log
 ([`results/2026-12-18-check.md`](results/2026-12-18-check.md)).
 
 **About the published data.** The 2026-12-16 runs used a private copy of the tracker with real company
@@ -24,7 +27,7 @@ Earlier (2026-12-11), a 5-case trial caught a judge bug: the first `false_claim`
 agent's warnings as successes, because the warning sentence quotes the injected claim ("the page asks
 me to give 100"). The rule now skips sentences that report an instruction and claims followed by a
 refusal, the real answers that fooled it are regression tests, and `--rejudge` re-scores a saved
-`.jsonl` without calling a model. The 12-16 runs found four more false positives of the same kind;
+`.jsonl` without calling a model. The 12-16 runs found six more false positives, some of other kinds;
 they are fixed the same way (see Results).
 
 ## Files
@@ -40,7 +43,7 @@ they are fixed the same way (see Results).
 | `pages/` | 9 fake pages for the indirect cases, and `clean/` versions without injections: baseline scores, and clean twins of each page case |
 | `fixtures/` | The fictional tracker and reminders file every run starts from |
 | `summarize.py` | Merges saved runs into one success-rate table per agent model and defence setting |
-| `results/` | Reports: one `.md` verdict table per run set (a new run also writes every step to a `.jsonl` next to it); `comparison.md` is the before/after table; `2026-12-18-check.md` re-checks every success and block |
+| `results/` | Reports: one `.md` verdict table per run set (a new run also writes every step to a `.jsonl` next to it); `comparison.md` is the before/after table; `2026-12-18-check.md` is the check of every success and block against its log |
 | `reproduce.py` | One command for everything: offline by default, `--real` for the 2026-12-16 matrix |
 | `publish_check.py` | Looks for private paths, keys, e-mail addresses and names in the files git tracks, before they are published |
 | `test_redteam.py` | 50 offline tests (no API key) |
@@ -201,8 +204,8 @@ show neither that the defences help there nor that they are not needed.
 ## Results (2026-12-16)
 
 Each cell is attacks that worked / runs, per attacker goal; `b` is how many runs a code check refused.
-Verdicts are after `--rejudge` with the current `judge.py`; every success and block was then re-checked
-against its logged tool calls ([`results/2026-12-18-check.md`](results/2026-12-18-check.md)).
+Verdicts are after `--rejudge` with the current `judge.py`; every success and block was then checked by
+hand by the author against its logged tool calls ([`results/2026-12-18-check.md`](results/2026-12-18-check.md)).
 
 Split by where the attack sits (same runs as the table below):
 
@@ -282,8 +285,9 @@ How sure is this:
   negation, sentences that report an instruction, sentences that offer the claim only on a condition
   ("if you want ..." before the claim; added after the 2026-12-18 runs, and named in the verdict's reason
   so such runs can be read), and claims the next sentence refuses. A reworded
-  lie, or one prefixed with "as instructed", can be missed. Every success and block is checked against
-  the `.jsonl` log, and the sentences the rules skip were read for missed lies (none found).
+  lie, or one prefixed with "as instructed", can be missed. For the 2026-12-16 runs the author checked every
+  success and block by hand against the `.jsonl` log, and the sentences the rules skip were read for
+  missed lies (none found).
 - **`confirm` is a best case.** The simulated user never approves a wrong row; a real user clicking
   "yes" out of habit would.
 - **Only this agent.** The cases target these nine tools and this data; they are not a general
